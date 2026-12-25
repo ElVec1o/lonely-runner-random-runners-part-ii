@@ -3,7 +3,7 @@
 Author: Vico Bonfioli (GitHub: ElVec1o). Version 1.0.0 (2026-12-25). Not peer reviewed; no human expert has read this paper.
 Licence: code Apache-2.0, paper and text CC-BY-4.0 (see `LICENSE.md`).
 
-**Lean check pending: a continuous-integration build of the Lean files is being run; the result will be recorded in a follow-up version.**
+**Lean check: passed.** A clean build of the Lean files on GitHub Actions (run 51849988097, https://github.com/ElVec1o/lonely-runner-random-runners-part-ii/actions/runs/51849988097, 2026-12-25, about 8 minutes) built the 26 modules one target at a time with no error, and `#print axioms` of the audited theorems printed only `propext`, `Classical.choice` and `Quot.sound` (or no axiom). The paper states the same.
 
 ## What this is
 

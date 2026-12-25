@@ -5,5 +5,5 @@ Version 1.0.0 (2026-12-25): first release of Part II.
 - v1_note/CORRECTIONS.md: corrections and updates to Part I (version 1.0.0).
 - lean/: one Lake project with 26 modules (7 of RandomRunners, 3 of NewLaws plus an audit module, 15 vendored); see lean/README.md and lean/VENDORED.md.
 - .github/workflows/ci.yml and scripts/ci/: clean build of the 26 modules one lake target at a time, source scan, axiom audit of 52 theorems.
-  Started by hand. NOT RUN in this version: the Lean check is pending and its result will be recorded in a follow-up version.
+  Started by hand. Run before the release: GitHub Actions run 51849988097 (2026-12-25): BUILD PASS (26 modules), standard axioms only.
 - Metadata: README.md, CITATION.cff, .zenodo.json, LICENSE.md. The version DOI is added after the release.

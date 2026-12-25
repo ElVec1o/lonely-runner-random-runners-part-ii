@@ -8,7 +8,7 @@ abstract: >-
   subspaces, conditional on classifications in a preprint of Yi, Gill, Kim and Bu; the maximisers, deficient proportions and corner
   constants 9/8, 4, 30 for the root tori A_2, B_2, G_2; the classification of three-speed sets with ML < 1/3 (computer-assisted); the exact
   constant of the tail of the typical gap; and the limit 9/2 + 3 zeta(3)/pi^2 for the probability that four random distances give chromatic
-  number at least 4. Conditional and open items are stated. A Lean check of the Lean files is pending. Not peer reviewed; no human expert
+  number at least 4. Conditional and open items are stated. The Lean files passed a clean continuous-integration build (GitHub Actions run 51849988097). Not peer reviewed; no human expert
   has read the paper.
 authors:
   - family-names: Bonfioli

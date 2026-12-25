@@ -6,7 +6,7 @@ the modules of the two sets.  One Lake project holds both sets and their vendore
 the two sets, see `VENDORED.md`).
 Build one target at a time (as `scripts/ci/build.sh` does): `lake build LRSpectrumFull.<Module>`; never a bare `lake build` on a small machine.
 
-**Status: Lean check pending.** A continuous-integration build of the Lean files is being run; the result will be recorded in a follow-up version.
+**Status: Lean check passed** (GitHub Actions run 51849988097, 2026-12-25). Recorded here.
 
 ## The two sets
 
