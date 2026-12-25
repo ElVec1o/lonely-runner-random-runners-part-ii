@@ -7,3 +7,5 @@ Version 1.0.0 (2026-12-25): first release of Part II.
 - .github/workflows/ci.yml and scripts/ci/: clean build of the 26 modules one lake target at a time, source scan, axiom audit of 52 theorems.
   Started by hand. Run before the release: GitHub Actions run 51849988097 (2026-12-25): BUILD PASS (26 modules), standard axioms only.
 - Metadata: README.md, CITATION.cff, .zenodo.json, LICENSE.md. The version DOI is added after the release.
+
+Version DOI of this version: 10.5281/zenodo.25641632 (concept 10.5281/zenodo.25641631); recorded in README.md and CITATION.cff only.
