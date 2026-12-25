@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this paper, please cite it as below."
+title: "Rates for random lonely runners, Part II: exact co-rank, rank reduction, root tori, three speeds and the gap tail"
+abstract: >-
+  Sequel to "Rates for random lonely runners". For a finite set V of positive integers let ML(V) = max_t min_v ||tv||, and let V be a
+  uniformly random n-subset of {1,...,N}. We prove an exact co-rank lemma with its equality case and without the Lonely Runner
+  Conjecture (so the staircase of Part I is unconditional once its steps are placed at kappa(c)); a rank-reduction theorem for critical
+  subspaces, conditional on classifications in a preprint of Yi, Gill, Kim and Bu; the maximisers, deficient proportions and corner
+  constants 9/8, 4, 30 for the root tori A_2, B_2, G_2; the classification of three-speed sets with ML < 1/3 (computer-assisted); the exact
+  constant of the tail of the typical gap; and the limit 9/2 + 3 zeta(3)/pi^2 for the probability that four random distances give chromatic
+  number at least 4. Conditional and open items are stated. A Lean check of the Lean files is pending. Not peer reviewed; no human expert
+  has read the paper.
+authors:
+  - family-names: Bonfioli
+    given-names: Vico
+    alias: ElVec1o
+license: CC-BY-4.0
+version: 1.0.0
+date-released: 2026-12-25
+repository-code: "https://github.com/ElVec1o/lonely-runner-random-runners-part-ii"
+references:
+  - type: article
+    title: "Rates for random lonely runners"
+    authors:
+      - family-names: Bonfioli
+        given-names: Vico
+    version: 1.0.0
+    doi: 10.5281/zenodo.25606018
+    notes: "Part I; concept DOI 10.5281/zenodo.25606017."
+  - type: software
+    title: "Deciding loneliness is NP-complete: papers, Lean 4 sources and exact checks"
+    authors:
+      - family-names: Bonfioli
+        given-names: Vico
+    doi: 10.5281/zenodo.25525017
+    repository-code: "https://github.com/ElVec1o/lonely-runner-np-complete"
+    notes: "Archive concept DOI; three Lean modules copied from tag v1.4.3 (10.5281/zenodo.25602685)."

@@ -1,0 +1,2 @@
+chi test (x'=y' mod 3, n=4): tested 1562 agree 1482 disagree 0 capped 80
+control {1,3,4,7} window-colourable with 3? Some(false)

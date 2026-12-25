@@ -1,0 +1,1 @@
+plane N=150 kmax=14: pairs (v,k) with ML(v)<Lambda(k^perp): 900978, violations 0, worst ratio 18/18 = 1.0000 at v=[2, 4, 9] k=[3, 3, -2]

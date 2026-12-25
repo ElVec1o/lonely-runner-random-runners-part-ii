@@ -1,0 +1,6 @@
+phi N=12000 a=0.05: N*count/C(N,3)=1.12639  Phi(a)=1.12500
+phi N=12000 a=0.2: N*count/C(N,3)=1.08839  Phi(a)=1.08700
+phi N=12000 a=0.5: N*count/C(N,3)=0.55629  Phi(a)=0.55506
+phi N=12000 a=1: N*count/C(N,3)=0.29798  Phi(a)=0.29708
+phi N=12000 a=2: N*count/C(N,3)=0.15420  Phi(a)=0.15327
+phi N=12000 a=5: N*count/C(N,3)=0.06318  Phi(a)=0.06244

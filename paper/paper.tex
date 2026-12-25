@@ -1,0 +1,431 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{hyperref}
+\hypersetup{pdftitle={Rates for random lonely runners, Part II},pdfauthor={Vico Bonfioli}}
+\emergencystretch=3em
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{observation}[theorem]{Observation}
+
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\newcommand{\ML}{\operatorname{ML}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\nrm}[1]{\lvert #1\rvert}
+\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\PI}[1]{\cite[#1]{PartI}}
+
+\title[Random lonely runners, Part II]{Rates for random lonely runners, Part II:\\ exact co-rank, rank reduction, root tori, three speeds and the gap tail}
+\author{Vico Bonfioli}
+\date{25 December 2026}
+
+\begin{document}
+\begin{abstract}
+For a finite set $V$ of positive integers let $\ML(V)=\max_t\min_{v\in V}\dist{tv}$, and let $V$ be a uniformly random $n$-subset of $\{1,\dots,N\}$. This is a sequel to \cite{PartI}, which gave the order $N^{-c}$ of $\Prob(\ML(V)<\delta)$ for $\delta\in(\frac1{c+2},\frac1{c+1})$. We prove, with references to the earlier paper, the following. (1) The co-rank lemma holds in exact form, with its equality case and without the Lonely Runner Conjecture; consequently the staircase of \cite{PartI} is unconditional once its steps are placed at $\kappa(c)=\inf\{\ML(U):\lvert U\rvert=c\}$, and every set of $n$ speeds with $\ML\le\frac1{n+1}$ lies on one of finitely many rational subspaces of dimension at most $\lfloor n/2\rfloor$. (2) A rank-reduction theorem: if every critical plane of codimension $c\ge2$ is a tight line times a free coordinate, so is every critical subspace of codimension $c$; this is conditional, for $c=3,5,6$, on classifications in a recent preprint of Yi, Gill, Kim and Bu. (3) One alcove argument gives the maximisers, the deficient proportions $\frac34,\frac23,\frac12$ and the corner constants $\frac98,4,30$ for the root tori $A_2,B_2,G_2$, and the order $N^{-4}$ of $\Prob(\ML<\frac16)$. (4) The three-speed sets with $\ML<\frac13$ are classified (with a finite computer check), which makes the observation of \cite{PartI} on $\Lambda_2(3,\delta)$ a theorem, and gives a scaling law at $\frac13$. (5) The tail of the typical gap has the exact constant $c_n=2^{-(n+1)}I_n\prod_{p>2}(1-p^{-n})$, so that $\Prob(\frac12-\ML>s)\asymp s^{-(n-1)}/N$ uniformly. (6) For four random distances the probability of chromatic number at least $4$ is $\sim(\frac92+\frac{3\zeta(3)}{\pi^2})/N$. The proofs are AI-produced and not peer reviewed; conditional and open items are stated.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+This note continues \cite{PartI} (cited as ``Part~I''; its numbering of lemmas and theorems is used). The notation is that of Part~I: $\dist{x}$ is the distance to the nearest integer, $\ML(V)=\max_t\min_{v\in V}\dist{tv}$, $\T^n=\R^n/\Z^n$, $\mathrm{LRC}(s)$ is the Lonely Runner Conjecture for $s$ speeds ($\ML\ge\frac1{s+1}$), $V$ is a uniform $n$-subset of $[N]=\{1,\dots,N\}$ and $n$ is fixed. The aim is to improve and complete several items that Part~I left open or conditional. The work was done by AI instances under the direction of the author, who takes responsibility for the contents (Disclosure at the end). Each statement carries one of the following status labels, used again in Table~\ref{tab:status}.
+
+\smallskip
+\noindent\textbf{Proved} (written proof, re-derived by a second AI pass; not machine-checked unless said); \textbf{computer-assisted} (a finite check is part of the proof); \textbf{conditional} (rests on a cited preprint or on an unproved hypothesis, named); \textbf{open}.
+
+\subsection{Results}
+Write $\kappa(s)=\inf\{\ML(U):U\subset\Z_{>0},\ \lvert U\rvert=s\}$ (the infimum is attained, \cite[Thm.~1.4]{GiriKravitz}), $s(\delta)=\min\{\lvert U\rvert:\ML(U)\le\delta\}$. A proper rational subspace $W$ of codimension $e$ is \emph{critical} if $\Lambda(W)=\kappa(e+1)$, where $\Lambda(W)=\ML(T_W)$ (notation of Part~I).
+
+\begin{itemize}
+\item \textbf{Exact co-rank lemma} (Lemma~\ref{lem:corank-exact}) and the \textbf{unconditional staircase} (Theorem~\ref{thm:stairU}): the exponent of $\Prob(\ML(V)\le\delta)$ is $-(s(\delta)-1)$ for every $\delta$, with no use of $\mathrm{LRC}$; and Theorem~\ref{thm:lowdim}: $\Prob(\ML(V)\le1/(n+1))=O_n(N^{-\lceil n/2\rceil})$.
+\item \textbf{Lipschitz lemma}, effective finiteness, and a sharp \textbf{plane lemma} for $n=3$ (Section~\ref{sec:lip}).
+\item \textbf{Rank reduction} (Theorem~\ref{thm:RR}), conditional on a hypothesis that is available for $c=3,5,6$ only through the preprint \cite{YGKB}.
+\item \textbf{Root tori} $A_2,B_2,G_2$ (Theorem~\ref{thm:roottori}); the order $N^{-4}$ at the corner $\frac16$; liminf constants $\frac98,4,30$.
+\item \textbf{Three speeds below $\frac13$}: classification (Theorem~\ref{thm:3S}), exact $\Lambda_2(3,\cdot)$ (Corollary~\ref{cor:3S}), scaling law at $\frac13$ (Theorem~\ref{thm:phi}).
+\item \textbf{Tail of the typical gap} (Theorem~\ref{thm:tail}): the lower tail bound of Part~I (G1) and the exact constant.
+\item \textbf{Limits at every $\delta$} (Theorem~\ref{thm:master}) in part.
+\item \textbf{Chromatic number} for four random distances (Theorems~\ref{thm:E4} and~\ref{thm:chi}).
+\end{itemize}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+statement & status & Lean (development tree)\\
+\midrule
+Lemma~\ref{lem:corank-exact} (exact co-rank) & proved & no\\
+Lemma~\ref{lem:trivial} ($\ML(U)>\frac1{2|U|}$) & proved & \texttt{ML\_\allowbreak gt\_\allowbreak inv\_\allowbreak two\_\allowbreak card}\\
+Thm~\ref{thm:stairU} & proved & no\\
+Thm~\ref{thm:lowdim} & proved & uses Lemma~\ref{lem:trivial} only\\
+Lemma~\ref{lem:lip}, Prop.~\ref{prop:EF}, Lemma~\ref{lem:plane} & proved & no\\
+Theorem~\ref{thm:RR} (rank reduction) & conditional (hyp.) & no\\
+Remark~\ref{rem:CL} (corners $\frac1j$, $j=5,7,8$) & \emph{not} a theorem; gap named & no\\
+Theorem~\ref{thm:roottori}(a),(b) & proved & $B_2,G_2$ criterion; residue counts\\
+Theorem~\ref{thm:roottori}(c) & liminf proved; equality conditional & arithmetic of the constants\\
+Theorem~\ref{thm:3S}, Cor.~\ref{cor:3S}, Thm~\ref{thm:phi} & computer-assisted & Schur value and criterion\\
+Theorem~\ref{thm:tail} (gap tail) & proved & no\\
+Theorem~\ref{thm:master}(i),(iii) & proved; (ii) conditional & no\\
+Theorems~\ref{thm:E4}, \ref{thm:chi}(a),(b) & proved & Schur $\chi$ values\\
+\bottomrule
+\end{tabular}
+\caption{Status of the statements. ``Lean'' means: compiled in the author's development tree, standard axioms only; a clean-copy continuous-integration build is \emph{owed}, and no CI result is claimed. Details in Section~\ref{sec:lean}.}\label{tab:status}
+\end{table}
+
+\subsection{Credit and prior work}\label{sec:related}
+The co-rank minimum in Lemma~\ref{lem:corank-exact} is the case $k-l=1$ of Lemma~3.3 of Giri and Kravitz \cite{GiriKravitz}; what is added is the equality case and the use of the minimum in place of $\mathrm{LRC}$. The values $\frac s{3s+1}$ of $\ML$ on three speeds below $\frac13$ are due to Kravitz \cite[Thm.~7.2 and Thm.~5.1]{Kravitz}; the classification of the \emph{sets} (Theorem~\ref{thm:3S}) was not found in the sources read for this paper. The classification of three-element distance sets with chromatic number $4$ (Chen, Chang and Huang \cite{CCH}) was \emph{not opened}, and Theorem~\ref{thm:3S} may be equivalent to it, since $\chi\le\lceil1/\ML\rceil$ \cite{Czerwinski}; we say only ``consistent with, and possibly equivalent to''. The classifications of critical planes used in the conditional statements are due to Yi, Gill, Kim and Bu \cite{YGKB} (an unrefereed preprint of 170 pages, version 3) and, for six speeds, Cordella \cite{Cordella}; Rosenfeld \cite{Rosenfeld8} proves $\mathrm{LRC}(7)$. The alcove computation for root tori is elementary; the sets $\{a,b,a+b,2a+b\}$ and $\{a,b,a+b,2a+b,3a+b,3a+2b\}$ appear in \cite{YGKB,Cordella}, where they are not read as root systems. In the sources we searched we did not find the rank-reduction statement, the deficiency formula $\theta_\Phi=1-|M_\Phi|/J_2(h)$, the exact tail constant $c_n$, or the constant $\frac92+\frac{3\zeta(3)}{\pi^2}$; this is a statement about the sources consulted (listed in Part~I and above, with metadata-only searches for the rest), not a priority claim. Czerwi\'nski \cite{Czerwinski}, Beck and Everett \cite{BeckEverett}, Kravitz \cite[Thm.~12.3]{Kravitz}, Aliev--Henk(--Hinrichs) and Marklof \cite{Marklof} are the closest analogues for the gap tail. The proofs of Theorem~\ref{thm:tail} use standard lattice-point counts whose exact theorem numbers were not verified (Section~\ref{sec:tail}).
+
+\section{Conventions and facts from Part~I}\label{sec:prelim}
+Let $W\subset\R^n$ be a rational subspace of dimension $d$, and $B\in\Z^{n\times d}$ a matrix whose columns form a basis of $W\cap\Z^n$. The rows $w_1,\dots,w_n\in\Z^d$ of $B$ are the \emph{forms} of $W$; $W$ is proper iff every $w_i\ne0$, and then $T_W=\{(w_i\cdot y)_i:y\in\R^d/\Z^d\}$ and $\Lambda(W)=\max_y\min_i\dist{w_i\cdot y}$. The lattice points of $W$ are $v=Bu$, $u\in\Z^d$. $W$ is \emph{decomposable} if after a coordinate permutation $W=W_1\times W_2$ with both factors of positive dimension in positive-dimensional coordinate spaces. A \emph{tight line} is $\R u$ with $\ML(u)=\kappa(\lvert u\rvert)$; ``tight line times free'' means $\{x:(x_{\sigma(1)},\dots,x_{\sigma(m)})\in\R(\pm u_1,\dots,\pm u_m)\}$ with the remaining coordinates free. We use from Part~I:
+\begin{itemize}
+\item[(H)] (Lemma~9) for primitive $k\ne\pm e_i$: $\Lambda(k^\perp)=\frac12$ if $\sum k_i$ is even, $\frac{\nrm k_1-1}{2\nrm k_1}$ if odd;
+\item[(F)] (Lemma~12, Corollary~13) the finiteness lemma with its family $\mathcal W(\delta)$ of leaves;
+\item[(S)] (Theorem~6) $\frac1{2r_{\rm odd}}\le G\le\mu\le\frac{n^2}{2r_1}$ with $G=\frac12-\ML$, and $r_1(v)=\min\{\nrm k_1:0\ne k\in v^\perp\cap\Z^n\}$. The proof of the upper bound uses only $v\in\Z^n\setminus\{0\}$ (not positivity, not distinct entries) and any $n$, so we use it for $u\in\Z^d\setminus\{0\}$;
+\item[(P)] (Lemma~14) $\Prob(k\cdot v=0)\le2^{n-1}/(\nrm k_\infty N)$;
+\item[(E)] (Lemma~18) equidistribution of primitive pairs in dilated convex regions over the $\varphi_2(m)$ admissible classes mod $m$, with error $O(N\log 2N)$; its proof extends verbatim to $\Z^d$ with the Jordan totient $J_d(m)=m^d\prod_{p\mid m}(1-p^{-d})$;
+\item[(L)] (Lemmas~16,~17) $\ML\{x,y,x+y\}\le\frac13$ with equality iff $x\equiv y\ (3)$ for coprime $x,y$; and the analogous statement for $\{a,b,a+b,2a+b\}$ at $\frac14$.
+\end{itemize}
+Since $\ML$ is invariant under dilation and under signs, $\ML(v)$ for $v\in\Z^n$ with nonzero entries depends only on the set $\{\nrm{v_i}\}$. We write $\ML(v)=\ML(\{\nrm{v_i}\})$.
+
+\section{The exact co-rank lemma and the unconditional staircase}\label{sec:corank}
+\begin{lemma}[Exact co-rank lemma]\label{lem:corank-exact}
+Let $n\ge1$ and $0\le e\le n-1$. Then
+\[\min\{\Lambda(W):W\subset\R^n\text{ proper rational},\ \operatorname{codim}W=e\}=\kappa(e+1),\]
+and $\kappa$ is strictly decreasing. More precisely: (a) every proper $W$ of codimension $e$ contains $v\in\Z^n$ with all $v_i\ne0$ such that $U=\{\nrm{v_i}\}$ has $\lvert U\rvert\le e+1$; (b) $\Lambda(W)\ge\ML(v)\ge\kappa(e+1)$ for such $v$; (c) if $\Lambda(W)=\kappa(e+1)$, then $\lvert U\rvert=e+1$ and $\ML(U)=\kappa(e+1)$, for every $v$ as in (a).
+\end{lemma}
+\begin{proof}
+Put $d=n-e$ and let $w_1,\dots,w_n\in\Z^d$ be the forms of $W$; they are nonzero and span $\Q^d$.
+
+\emph{Claim.} Nonzero $w_1,\dots,w_n$ spanning $\Q^d$ admit $u\in\Z^d$ with all $w_i\cdot u\ne0$ and at most $n-d+1$ distinct values $\nrm{w_i\cdot u}$. For $d=1$ this is trivial. For $d\ge2$ two forms are non-parallel; let $P$ be their span and order cyclically the finitely many lines of $P$ that contain a form. For two adjacent such lines, containing $w_a$ and $w_b$, one of $z=w_a\pm w_b$ lies in an open double sector that meets no form line of $P$. A form parallel to $z$ would lie in $P$, hence on a form line of $P$; so $z$ is parallel to no form. On $H=z^\perp\cap\Z^d$ (rank $d-1$) no form vanishes identically (a form vanishes on $H$ iff it is parallel to $z$), the restrictions still span $H^*$, and $\nrm{w_a\cdot y}=\nrm{w_b\cdot y}$. Drop $w_b$; the other $n-1$ restrictions still span $H^*$, and induction in rank $d-1$ gives at most $(n-1)-(d-1)+1=n-d+1$ values, which are all the values of the $n$ restrictions.
+
+With $u$ from the claim, $v=Bu$ has $\lvert U\rvert\le e+1$ and (a) holds. Since the orbit of $v$ lies in $T_W$, $\Lambda(W)\ge\ML(v)=\ML(U)\ge\kappa(\lvert U\rvert)\ge\kappa(e+1)$, because $\kappa$ is nonincreasing (add an element to a minimising set). This is (b). Conversely, for an $(e+1)$-set $U=\{a_1,\dots,a_{e+1}\}$ the subspace $\{x_i=(a_i/a_1)x_1,\ 2\le i\le e+1\}\times\R^{n-e-1}$ is proper of codimension $e$ with $\Lambda=\ML(U)$ (the line has primitive generator $a/\gcd(a)$ and $\ML$ is dilation invariant; the free coordinates have value $\frac12$); taking $\ML(U)\to\kappa(e+1)$ and using that the infimum is attained \cite[Thm.~1.4]{GiriKravitz} gives the minimum. \emph{Strictness.} The function $t\mapsto\min_{u\in U}\dist{tu}$ is piecewise linear with slopes $\pm u\ne0$, so it has finitely many maximisers $t_1,\dots,t_r$, all rational. Take a minimiser $U$ of $\ML$ among $s$-sets and $w$ a multiple of every denominator of the $t_j$; then $\ML(U\cup\{w\})<\ML(U)$, so $\kappa(s+1)<\kappa(s)$. Now (c): in $\Lambda(W)\ge\ML(U)\ge\kappa(\lvert U\rvert)\ge\kappa(e+1)$ equality throughout and strict monotonicity of $\kappa$ force $\lvert U\rvert=e+1$.
+\end{proof}
+\begin{remark}
+No $\mathrm{LRC}$ is used. Under $\mathrm{LRC}(\le e+1)$ one has $\kappa(e+1)=\frac1{e+2}$ (the set $\{1,\dots,e+1\}$ attains it), which is Lemma~10 of Part~I together with its sharpness. The proof of Part~I is the same merge argument; what is added here is the equality case (c) and strictness. The inequality $\kappa(\lvert U\rvert)\ge\kappa(e+1)$ for the minimum over proper $W$ is the case $k-l=1$ of \cite[Lemma~3.3]{GiriKravitz}.
+\end{remark}
+
+\begin{theorem}[Unconditional staircase]\label{thm:stairU}
+Let $\delta\in(0,\frac12)$, $s=s(\delta)$, $c=s-1$. For $n<s$ no $n$-set has $\ML\le\delta$, and for $n\ge s$
+\[\#\{V\subset[N]:\lvert V\rvert=n,\ \ML(V)\le\delta\}\asymp_{n,\delta}N^{n-c}.\]
+Moreover $\kappa(c)>\delta$; $E_c\cap(0,\delta_0]$ is finite for every $\delta_0<\kappa(c)$; and for $\delta\in(\kappa(c+1),\kappa(c))\setminus E_c$ one has $N^c\Prob(\ML(V)<\delta)\to\Lambda_c(n,\delta)$ \textup{(}notation of Part~I\textup{)}.
+\end{theorem}
+\begin{proof}
+\emph{Lower bound.} Fix $U$ with $\lvert U\rvert=s$, $\ML(U)\le\delta$, $m=\max U$. For $g\le N/m$ and any $(n-s)$-set $F\subset[N]\setminus gU$, $V=gU\cup F$ has $\ML(V)\le\ML(U)\le\delta$; there are $\gg N\cdot N^{n-s}$ pairs $(g,F)$ and each $V$ arises from at most $\binom ns$ of them.
+
+\emph{Upper bound.} Let $v\in[N]^n$ have distinct entries and $\ML(v)\le\delta$. By (F) it lies in a leaf $W\in\mathcal W(\delta)$, which is proper. If $e=\operatorname{codim}W$, Lemma~\ref{lem:corank-exact}(a) gives $u\in W\cap\Z^n$ with $U=\{\nrm{u_i}\}$, $\lvert U\rvert\le e+1$, and $\ML(U)=\ML(u)\le\Lambda(W)\le\delta$ (the orbit of $u$ lies in $T_W$). So $s\le e+1$, $\dim W\le n-c$, and $W$ holds $O_W(N^{n-c})$ points of $[N]^n$; there are finitely many leaves. This also shows the count is $0$ for $n<s$ (a proper subspace of positive dimension $n-e\ge1$ needs $e\le n-1$).
+
+\emph{The remaining statements.} Every set of at most $c$ speeds has $\ML>\delta$ (else $s(\delta)\le c$), so $\kappa(c)>\delta$. The proofs of Corollary~13 and of Theorem~1(b),(c) of Part~I are used word for word with one substitution: where Part~I uses $\Lambda(W')\ge\frac1{e+2}\ge\frac1{c+1}>\delta_0$ for proper $W'$ of codimension $e\le c-1$ (from $\mathrm{LRC}(\le c)$), use $\Lambda(W')\ge\kappa(e+1)\ge\kappa(c)>\delta_0$ from Lemma~\ref{lem:corank-exact}.
+\end{proof}
+\begin{remark}
+The steps of the staircase thus sit at $\kappa(2)=\frac13>\kappa(3)>\cdots$ unconditionally; $\mathrm{LRC}$ is exactly the statement that $\kappa(c)=\frac1{c+1}$ for all $c$. Theorem~1 of Part~I is the case in which $\mathrm{LRC}(\le c)$ identifies $\kappa(c+1)$ with $\frac1{c+2}$. At a step point $\delta=\kappa(c)$ the exponent can be $n-c$ or $n-c+1$ (the corners of Part~I and Sections~\ref{sec:RT}--\ref{sec:3S} below).
+\end{remark}
+
+\begin{lemma}\label{lem:trivial}
+If $U$ is a set of $s\ge2$ positive integers, then $\ML(U)>\frac1{2s}$. Hence, as the infimum is attained \cite[Thm.~1.4]{GiriKravitz}, $\kappa(s)>\frac1{2s}$ for $s\ge2$.
+\end{lemma}
+\begin{proof}
+The sets $A_u=\{t\in[0,1):\dist{tu}<\frac1{2s}\}$, $u\in U$, are open of measure $\frac1s$ each and all contain a neighbourhood of $0$ in $\R/\Z$, so (as $s\ge2$) $\lvert\bigcup A_u\rvert<1$. The complement $C$ is a finite union of closed intervals of positive total length; at an interior point $t$ of $C$ one has $\dist{tu}\ge\frac1{2s}$, and equality is impossible, because $t\mapsto\dist{tu}$ has slope $\pm u\ne0$ at such a point and equality would put nearby points in $A_u$. So $\dist{tu}>\frac1{2s}$ for all $u\in U$.
+\end{proof}
+
+\begin{theorem}[Potential counterexamples lie on low-dimensional subspaces]\label{thm:lowdim}
+For every $n\ge2$ there is a finite set $\mathcal W_n$ of rational subspaces of $\R^n$, each of dimension at most $\lfloor n/2\rfloor$, whose union contains every $v\in\Z_{>0}^n$ with $\ML(v)\le\frac1{n+1}$. Hence $\Prob(\ML(V)\le\frac1{n+1})=O_n(N^{-\lceil n/2\rceil})$, with no hypothesis.
+\end{theorem}
+\begin{proof}
+Apply the argument of Theorem~\ref{thm:stairU} at $\delta=\frac1{n+1}$: every such $v$ lies in a proper leaf $W\in\mathcal W(\delta)$ containing $u$ with $\lvert U\rvert=s'\le\operatorname{codim}W+1$ and $\ML(U)\le\frac1{n+1}$. If $s'\ge2$, Lemma~\ref{lem:trivial} gives $\frac1{2s'}<\frac1{n+1}$, i.e.\ $s'>\frac{n+1}2$, so $s'\ge\lfloor\frac{n+1}2\rfloor+1$ and $\dim W=n-\operatorname{codim}W\le n+1-s'\le\lfloor n/2\rfloor$. If $s'=1$, $\ML(U)=\frac12>\frac1{n+1}$. Take $\mathcal W_n$ to be these leaves; they hold $O(N^{\lfloor n/2\rfloor})$ points of $[N]^n$.
+\end{proof}
+\begin{remark}
+This says that a counterexample to $\mathrm{LRC}$ with $n$ speeds satisfies at least $\lceil n/2\rceil$ independent integer relations drawn from a finite list depending on $n$. It does not shorten any search: the list is ineffective, and it does not bear on the smallest open case. Under $\mathrm{LRC}(\le s_0)$ the bound also gives $\dim W\le\max(1,n-s_0)$.
+\end{remark}
+
+\section{A Lipschitz lemma and a plane lemma}\label{sec:lip}
+For $W$ with forms $w_1,\dots,w_n\in\Z^d$ put $\rho_W(z)=\max_i\nrm{w_i\cdot z}$ on $\R^d$ (a norm, since the forms span). For $u\in\Z^d$ let $\mu_W(u)$ be the covering radius of the orbit $\{tu\}\subset\T^d$ with respect to the quotient of $\rho_W$.
+\begin{lemma}[Lipschitz lemma]\label{lem:lip}
+$\Lambda(W)-\mu_W(u)\le\ML(Bu)\le\Lambda(W)$.
+\end{lemma}
+\begin{proof}
+The upper bound holds because the orbit of $Bu$ lies in $T_W$. For the lower bound let $y^*$ maximise $F(y)=\min_i\dist{w_i\cdot y}$ and choose $t$ with a lift satisfying $\rho_W(y^*-tu)\le\mu_W(u)$. Then $\dist{t\,w_i\cdot u}\ge\dist{w_i\cdot y^*}-\nrm{w_i\cdot(y^*-tu)}\ge\Lambda(W)-\mu_W(u)$ for every $i$.
+\end{proof}
+\begin{proposition}[Effective finiteness]\label{prop:EF}
+Let $W$ have dimension $d\ge2$ and $\Lambda(W)>\delta$, and put $\lVert B\rVert=\max_i\nrm{w_i}_1$. If $v=Bu$ has $\ML(v)\le\delta$, then $u$ satisfies a relation $m\cdot u=0$ with $0<\nrm m_1\le K_W:=d^2\lVert B\rVert/(2(\Lambda(W)-\delta))$. For $d=1$, $\ML(Bu)=\Lambda(W)>\delta$, so there are no such points.
+\end{proposition}
+\begin{proof}
+$\rho_W(z)\le\lVert B\rVert\nrm z_\infty$, so $\mu_W(u)\le\lVert B\rVert\mu_\infty(u)\le\lVert B\rVert d^2/(2r_1(u))$ by (S) applied in $\Z^d$. By Lemma~\ref{lem:lip}, $\delta\ge\ML(v)\ge\Lambda(W)-\lVert B\rVert d^2/(2r_1(u))$, which gives $r_1(u)\le K_W$. For $d=1$ use dilation invariance.
+\end{proof}
+Thus one inequality, ``the covering radius of an orbit is at most $C/r_1$'', gives both the finiteness lemma (with an explicit tree of branching at most $(2K_W+1)^d$ at each node; the constants are a tower in $n$ and are not usable) and the sandwich of Part~I; the Fej\'er step of Part~I (Lemma~11) is used again in Theorem~\ref{thm:master} below.
+
+\begin{lemma}[Plane lemma, $n=3$]\label{lem:plane}
+Let $k\in\Z^3$ be primitive, $W=k^\perp$, and let $v\in W\cap\Z^3$ be primitive with all $v_i\ne0$ and $\ML(v)<\Lambda(W)$. Then $\nrm v_\infty\le\nrm k_\infty/\bigl(2(\Lambda(W)-\ML(v))\bigr)$, and the constant is attained.
+\end{lemma}
+\begin{proof}
+Let $b_1,b_2,b_3\in\Z^2$ be the forms of $W$ and $v=Bu$, $u=(p,q)$ primitive (since the columns of $B$ form a basis of $W\cap\Z^3$). The orbit of $u$ is $\{y\in\T^2:m\cdot y\equiv0\}$ with $m=(-q,p)$ primitive, and its covering radius for $\rho_W$ is $1/(2\lVert m\rVert_*)$, where $\lVert m\rVert_*=\max\{m\cdot z:\rho_W(z)\le1\}=\min\{\sum\nrm{\lambda_i}:\sum\lambda_ib_i=m\}$ (linear programming duality). Lemma~\ref{lem:lip} gives $\lVert m\rVert_*\le1/(2(\Lambda(W)-\ML(v)))$. Now $v_i=b_i\cdot u=\det(b_i,m)=\sum_j\lambda_j\det(b_i,b_j)$, and $\nrm{\det(b_i,b_j)}=\nrm{k_l}$ for $\{i,j,l\}=\{1,2,3\}$, because the $2\times2$ minors of $B$ are $\pm$ the entries of the primitive vector $k$. Hence $\nrm{v_i}\le\nrm k_\infty\sum_j\nrm{\lambda_j}=\nrm k_\infty\lVert m\rVert_*$. Attainment: $v=(2,4,9)$, $k=(3,3,-2)$ (Section~\ref{sec:num}).
+\end{proof}
+
+\section{Rank reduction for critical subtori}\label{sec:RR}
+Let $\operatorname{codim}W=c\ge2$ and $r=\dim W$, so $W\subset\R^{r+c}$ has forms $w_1,\dots,w_{r+c}\in\Z^r$. A plane $W$ (case $r=2$) with $\Lambda(W)=\kappa(c+1)$ is a \emph{critical plane of codimension $c$}. By Lemma~\ref{lem:corank-exact}(c) a critical line is a tight $(c+1)$-line, with distinct entries. We say that the \emph{plane hypothesis $\mathrm{PH}(c)$} holds if every critical plane of codimension $c$ is, up to a signed coordinate permutation, a tight $(c+1)$-line times one free coordinate.
+
+\begin{theorem}[Rank reduction]\label{thm:RR}
+Let $c\ge2$, assume $\mathrm{LRC}(\le c+1)$ \textup{(}so that $\kappa(c+1)=\frac1{c+2}$\textup{)} and $\mathrm{PH}(c)$. Then every critical subspace of codimension $c$ in every $\R^n$ is, up to a signed coordinate permutation, a tight $(c+1)$-line times free coordinates.
+\end{theorem}
+\noindent\emph{Status.} Proved, as a conditional statement: the hypothesis $\mathrm{PH}(c)$ is not proved here. For $c=3,5,6$ it is the content of cited classifications of Yi, Gill, Kim and Bu \cite{YGKB} (Thm.~11.7 for $c=3$, the $\frac15$-level; Thm.~15.2 for $c=5$; Thm.~15.4 with Cor.~15.11(i) for $c=6$), which we did not re-prove and which are unrefereed; $\mathrm{LRC}(\le4)$, $\mathrm{LRC}(\le6)$ and $\mathrm{LRC}(\le7)$ are known \cite{BarajasSerra,Rosenfeld8}. For $c=2$ and $c=4$ the hypothesis is \emph{false} ($B_2$ and $G_2$ planes, Section~\ref{sec:RT}), so the theorem says nothing there. The proof below uses only that $\kappa$ is strictly decreasing (Lemma~\ref{lem:corank-exact}); $\mathrm{LRC}(\le c+1)$ is used only to identify $\kappa(c+1)=\frac1{c+2}$, and hence $\mathrm{PH}(c)$ with the statements of \cite{YGKB}.
+\begin{proof}
+Induction on $r$. For $r=1$ this is Lemma~\ref{lem:corank-exact}(c), and for $r=2$ it is $\mathrm{PH}(c)$. Let $r\ge3$ and let $W\subset\R^{r+c}$ be critical.
+
+\emph{Decomposable $W$.} Let $W=W_1\times W_2$ with $W_i$ proper of codimension $c_i$ in $\R^{n_i}$, $c_1+c_2=c$. Then $\Lambda(W)=\min\Lambda(W_i)$. If $c_1,c_2\ge1$, then $\Lambda(W_i)\ge\kappa(c_i+1)=\frac1{c_i+2}>\frac1{c+2}$ for both $i$ (as $c_i\le c-1$), so $\Lambda(W)>\kappa(c+1)$, a contradiction. Hence one factor is free ($c_2=0$, $W_2=\R^{n_2}$, $\Lambda(W_2)=\frac12$), the other is critical of codimension $c$ and of smaller dimension, and the induction hypothesis applies to it.
+
+\emph{Indecomposable $W$ cannot exist for $r\ge3$.} Suppose it does. Call $z=w_i\pm w_j$ \emph{admissible} if $z$ is parallel to no form; the merge argument of Lemma~\ref{lem:corank-exact} produces admissible $z$ inside any plane spanned by two non-parallel forms (adjacent form lines in that plane), and forms outside a plane $P$ are parallel to no vector of $P$. Fix an admissible $z=w_i\pm w_j$ and let $W_z=B(z^\perp)\subset W$, of dimension $r-1$; its forms are the restrictions $w_l|_{z^\perp}$, nonzero because $z$ is parallel to no form. Group the coordinates of $W_z$ into classes of coordinates whose restricted forms agree up to sign; $\Lambda(W_z)$ equals $\Lambda$ of the subspace $\widetilde W_z$ of $\R^{m'}$, $m'$ = number of classes, obtained by keeping one coordinate per class. The classes of $i$ and $j$ coincide, so $m'\le r+c-1$ and $\operatorname{codim}\widetilde W_z=c'\le c$. Since $T_{W_z}\subset T_W$, $\Lambda(\widetilde W_z)\le\Lambda(W)=\kappa(c+1)$; if $c'<c$, Lemma~\ref{lem:corank-exact} gives $\Lambda(\widetilde W_z)\ge\kappa(c'+1)>\kappa(c+1)$, a contradiction. Hence $c'=c$: \emph{no form other than $w_i,w_j$ lies in the class of $i$ and $j$, and no two other forms coincide up to sign}, and $\widetilde W_z$ is critical of codimension $c$ and dimension $r-1$.
+
+By the induction hypothesis $\widetilde W_z$ is a tight line times free coordinates: $c+1$ \emph{line classes} whose restricted forms are pairwise parallel, and $r-2$ \emph{free classes}. Two restricted forms are parallel on $z^\perp$ iff the forms and $z$ are linearly dependent. So there is a plane $P_z\ni z$ containing all forms of the line classes, and the forms of the free classes are linearly independent modulo $P_z$ (together with one line form they form a basis of $(z^\perp)^*$).
+
+\emph{Case A: the class of $i,j$ is a line class.} Then $w_i,w_j\in P_z$, so $P_z$ contains $c+2$ forms, and the remaining $r-2$ forms are independent modulo $P_z$. The linear map $u\mapsto(\text{the forms in }P_z,\ \text{the other forms})$ shows $W=W_1\times\R^{r-2}$ with $W_1$ a plane in $\R^{c+2}$; since $r-2\ge1$, $W$ is decomposable, a contradiction.
+
+\emph{Case B: the class of $i,j$ is free.} Then $P_z$ contains exactly $c+1$ forms (the line classes); modulo $P_z$ the forms outside are $w_i$, $w_j\equiv\mp w_i$, and a set $O_z$ of $r-3$ forms, with $\{w_i\}\cup O_z$ linearly independent modulo $P_z$. Note that $w_i,w_j$ are not parallel. If the $c+1$ forms in $P_z$ were pairwise parallel, $W$ would have exactly $r$ direction classes (that of the line, $w_i$, $w_j$, and $O_z$), which then form a basis of $\Q^r$, so $W$ is a tight line times $r-1\ge2$ free coordinates, again decomposable. Otherwise these $c+1$ forms span $P_z$, and the merge argument inside $P_z$ gives an admissible $z'=w_a\pm w_b$ with $w_a,w_b\in P_z$ (admissible for all of $W$ by the remark above). Apply the dichotomy to $z'$. Case A for $z'$ is excluded as before. In Case B for $z'$ there is a plane $P_{z'}\ni z'$ containing exactly $c+1$ forms, none equal to $w_a,w_b$. Now $P_{z'}\ne P_z$, since $P_z$ contains only $c-1$ forms besides $w_a,w_b$, and $c+1>c-1$; so $P_{z'}\cap P_z=\Q z'$. A form of $P_z$ lying in $P_{z'}$ would be parallel to $z'$, which is excluded; hence all $c+1$ forms of $P_{z'}$ lie outside $P_z$. Their images modulo $P_z$ lie in the one-dimensional image of $P_{z'}$, so they are pairwise parallel modulo $P_z$. But modulo $P_z$ at most two of the forms outside $P_z$ (namely $w_i$ and $w_j$) are parallel, whereas $c+1\ge3$. This contradiction proves the theorem.
+\end{proof}
+\begin{remark}
+The hypothesis $c\ge2$ enters only in the last line ($c+1\ge3$). At $c=1$ the indecomposable critical shapes are the lines and $A_2$, of rank $\le2$. For $c=2,4$ exotic critical planes ($B_2$, $G_2$) exist and the induction cannot start. Rigidity of critical subspaces of rank $\ge3$ at $c=2$ and $c=4$ is \emph{open} (Section~\ref{sec:open}). The theorem does not assert that tight sets lie on critical planes.
+\end{remark}
+
+\begin{remark}[Corner laws at $\frac15,\frac17,\frac18$: not a theorem here]\label{rem:CL}
+Let $j\ge5$, $j\ne6$, assume $\mathrm{LRC}(\le j-1)$ and $\mathrm{PH}(j-2)$, let $\tau_{j-1}$ be the number of primitive tight $(j-1)$-sets, and suppose each has its maximiser set in $\frac1j\Z$ with at least one maximiser of exact order $j$. The leaves of $\mathcal W(\frac1j)$ are then, by Theorem~\ref{thm:RR}, the $\tau_{j-1}(n)_{j-1}$ subspaces $\R u\times\R^{n-j+1}$ plus lower-order members. The expected corner law is
+\[\Prob(\ML(V_n)<\tfrac1j)=\tau_{j-1}\,\frac{n!}{j\,(n-j)!}\,\frac{\ln N}{N^{j-1}}+O_n\bigl(N^{-(j-1)}\bigr),\]
+with $\tau_4=2$, $\tau_6=1$, $\tau_7=3$ at $j=5,7,8$ (the tight sets and the hypotheses are taken from \cite{YGKB}). We do \emph{not} claim this as a theorem. The missing step is the joint-deficiency bound: for a lattice point $(au,x)$ of the leaf, with $x\in\Z^f$ ($f=n-j+1$), the probability that the orbit misses all maximisers is $f/(ja)+O(a^{-2})$. The part $f/(ja)$ comes from the event $ja\mid x_l$ for some $l$, and is exact for $f=1$. For the remainder we have a sketch (a Fej\'er argument on the finite cyclic group $\langle x/a\rangle\subset\T^f$) which treats non-primitive relations incorrectly and which is not written correctly; that step is the entire second-order term. What was done: an exact modular computation of the deficiency set for all the tight sets above (by an exact scan, the maximiser set is $\frac15\{1,2,3,4\}$ for both tight sets at $j=5$, $\frac17\{1,\dots,6\}$ at $j=7$ and $\frac18\{1,3,5,7\}$ for the three tight sets at $j=8$; in each case it lies in $\frac1j\Z$ and contains a point of exact order $j$); the excess over the event $\{ja\mid x_l\text{ for some }l\}$ is exactly $0$ for $f\le2$, $a\le30$, and is bounded by $0.26/a^2$ ($j=5$, $f=3$, $a\le24$) with $a^2\cdot$excess about $1$ for $f=4$ ($j=5$, $a\le13$). These numbers support the bound but do not prove it. What is unconditional and elementary is the lower bound $\Prob(\ML(V_n)<\frac1j)\gg\ln N/N^{j-1}$ for every $n\ge j\ge3$: by \cite[Thm.~5.1]{Kravitz} $\ML(\{1,\dots,j-1,jm\})=\frac m{jm+1}<\frac1j$, so every set containing $g\{1,\dots,j-1,jm\}$ has $\ML<\frac1j$, and there are $\gg N^{n-j+1}\ln N$ such $n$-sets. Without the missing step only $\ln N/N^{j-1}\ll\Prob(\ML(V_n)<\frac1j)\ll N^{-(j-2)}$ is available (the upper bound by Theorem~\ref{thm:stairU} under $\mathrm{LRC}(\le j-2)$).
+\end{remark}
+
+\section{\texorpdfstring{Root tori and the corners $\frac13,\frac14,\frac16$}{Root tori and the corners 1/3, 1/4, 1/6}}\label{sec:RT}
+Let $\Phi\in\{A_2,B_2,G_2\}$ with Coxeter number $h=3,4,6$. Take as forms the positive roots in simple-root coordinates:
+\begin{align*}A_2&:(1,0),(0,1),(1,1);\\ B_2&:(1,0),(0,1),(1,1),(2,1);\\ G_2&:(1,0),(0,1),(1,1),(2,1),(3,1),(3,2).\end{align*}
+For $(a,b)\in\Z^2$ let $\Phi^+(a,b)$ be the corresponding set of speeds (so $B_2^+(a,b)=\{a,b,a+b,2a+b\}$, $G_2^+(a,b)=\{a,b,a+b,2a+b,3a+b,3a+2b\}$); it has $h$ elements for $a,b>0$ off finitely many lines. Let $(c_1,c_2)=(1,1),(2,1),(3,2)$ be the coordinates of the highest root, so $h=c_1+c_2+1$, and $f=\lvert P^\vee/Q^\vee\rvert=3,2,1$. Let $F(x,y)=\min_{(p,q)}\dist{px+qy}$ over the forms, a function on $\T^2$, so that $\ML(\Phi^+(a,b))=\max_tF(ta,tb)$ and $\Lambda(T_\Phi)=\max F$. Let $M_\Phi=\{F=\max F\}$.
+
+\begin{theorem}[Root tori]\label{thm:roottori}
+\textup{(a)} $\max F=\frac1h$, and $M_\Phi$ is the Weyl-group orbit of $(\frac1h,\frac1h)$: $\{\pm(\frac13,\frac13)\}$ for $A_2$; $\{\pm(\frac14,\frac14),\pm(\frac12,\frac14)\}$ for $B_2$; twelve points of order $6$ for $G_2$. Thus $\lvert M_\Phi\rvert=2h/f$ and every point of $M_\Phi$ has exact order $h$.
+
+\textup{(b)} For primitive $(a,b)$, $\ML(\Phi^+(a,b))=\frac1h$ if $(a,b)\bmod h\in h\,M_\Phi$, and $<\frac1h$ otherwise. The deficient proportion of primitive pairs is $\theta_\Phi=1-\lvert M_\Phi\rvert/J_2(h)=\frac34,\frac23,\frac12$ \textup{(}$J_2(3)=8$, $J_2(4)=12$, $J_2(6)=24$\textup{)}.
+
+\textup{(c)} For $n\ge h$, $\Prob(\ML(V_n)<\frac1h)\asymp N^{-(h-2)}$, unconditionally. For $n=h$,
+\[\liminf_{N\to\infty}N^{h-2}\Prob(\ML(V_h)<\tfrac1h)\ \ge\ K_\Phi:=\frac{h!}{\lvert\Out\Phi\rvert}\cdot\frac{\theta_\Phi}{2c_1c_2}=\tfrac98,\ 4,\ 30,\]
+with $\lvert\Out\Phi\rvert=2,1,1$. Equality holds for $A_2$ \textup{(}Part~I, Theorem~4(a)\textup{)}. For $B_2$ and $G_2$ equality holds if the following hypothesis $\mathrm C_h$ holds: \emph{every primitive $h$-set with $\ML<\frac1h$ is a deficient root set $\Phi^+(a,b)$ with $\gcd(a,b)=1$, or belongs to one of finitely many one-parameter families whose dilates number $O(N\log N)$ in $[N]$ \textup{(}for $h=4$: $\{1,2,3,4k\}$; for $h=6$: $\{1,2,3,4,5,6s\}$ and $\{1,3,4,5,9,6s\}$\textup{)}, or is one of finitely many sporadic sets.} For $h=4$ this is the classification of primitive $4$-sets with $\ML<\frac14$ in \cite[Thm.~1.1]{YGKB}; for $h=6$ it is \cite[Thm.~1.10]{YGKB} together with \cite[Thm.~3.7 and Lemma~2.4]{Cordella}. These theorem numbers are taken from our reading notes and were \emph{not re-verified against the preprints}; $\mathrm C_h$ is unproved here. Under $\mathrm C_h$ the limit is $K_\Phi$.
+\end{theorem}
+\begin{proof}
+(a) Write $\theta=c_1x+c_2y$. The function $F$ is invariant under the Weyl group (it permutes the forms up to sign) and under translations by $\Z^2$. The alcove $\mathcal A=\{x,y\ge0,\ \theta\le1\}$ is a fundamental domain for the affine Weyl group $W\ltimes Q^\vee$ (Humphreys, \emph{Reflection groups and Coxeter groups}, Ch.~4), which is contained in the invariance group of $F$. On $\mathcal A$, $0\le px+qy\le\theta\le1$ for every positive root, so $\dist{x}\le x$, $\dist{y}\le y$, $\dist{\theta}\le1-\theta$ give $F\le\min(x,y,1-c_1x-c_2y)$. The maximum of the right side is attained only at $x=y=\frac1{1+c_1+c_2}=\frac1h$ (at a maximiser the three terms are equal, else one can increase the minimum). There every form has value $(p+q)/h\in[\frac1h,\frac{h-1}h]$ since $1\le p+q\le c_1+c_2=h-1$, so $F=\frac1h$. Hence $\max F=\frac1h$ and $M_\Phi$ is the $W\ltimes\Z^2$-orbit of $(\frac1h,\frac1h)$; listing it gives the stated sets (an independent vertex enumeration gave the same sets and counts, Section~\ref{sec:num}). If a maximiser were $c/h$ with $d=\gcd(c,h)>1$, every form value would lie in $\frac dh\Z\setminus\Z$ and $F\ge\frac dh>\frac1h$, impossible; so all have exact order $h$.
+
+(b) A primitive $u=(a,b)$ meets a point $y=c/q$ of exact order $q$ ($\gcd(c,q)=1$ as vectors) iff $tu\equiv c/q$ for some $t$; then $qtu\in\Z^2$ forces $qt\in\Z$ (as $u$ is primitive), say $qt=\lambda$, with $\lambda$ a unit mod $q$ since $\gcd(c,q)=1$; so $u\equiv\lambda^{-1}c\pmod q$. With $q=h$ and $\varphi(h)=2$ the units are $\pm1$ and $M_\Phi=-M_\Phi$, so $\ML=\frac1h$ iff $(a,b)\bmod h\in hM_\Phi$, which are $\lvert M_\Phi\rvert$ classes among the $J_2(h)$ admissible ones. By (E) (equidistribution over admissible classes, summed over the dilation factor $g$ with weights $\frac{6}{\pi^2g^2}$, deficiency depending only on the primitive part) the deficient proportion is $\theta_\Phi$.
+
+(c) The upper bound is Theorem~1(a) of Part~I with $c=h-2\le4$, $\delta'\in(\frac1h,\frac1{h-1})$, using $\mathrm{LRC}(\le4)$. For the lower bound, if $V\supset g\Phi^+(a,b)$ with $(a,b)$ coprime and deficient, then $\ML(V)<\frac1h$ by (b) and dilation invariance, and the $n-h$ remaining elements are free: $\gg N^{n-h+2}$ sets. For $n=h$ the constant: for a coordinate bijection $\sigma$ let $W_\sigma$ be the corresponding placement of the $h$ forms; the lattice points of $W_\sigma$ with positive coordinates are $(a,b)\in\Z^2$ in the dominant region with $\theta(a,b)\le N$ (the point is in $[N]^h$ iff all forms are in $[1,N]$; the highest root is the largest form), a triangle of area $\frac{N^2}{2c_1c_2}$. Distinct placements: $h!/\lvert\mathrm{Stab}\rvert$ subspaces, where $\mathrm{Stab}$ is the group of permutations of the forms induced by linear maps of $\R^2$ preserving $\Phi^+$, i.e.\ $\Out\Phi$ (for $B_2$ this is Part~I, Lemma~19, with trivial stabiliser). By (E), the deficient pairs are a proportion $\theta_\Phi$ of the points in each placement; two distinct placements meet in dimension $\le1$. Dividing the ordered count by $N^h$ gives $K_\Phi$, and for $\Phi=A_2$, $\frac{6}{2}\cdot\frac34\cdot\frac12=\frac98$. The equality under $\mathrm C_h$: the one-parameter families have $O(N\log N)$ dilates in $[N]$ and the finitely many sporadic sets have $O(N)$, so the sets outside the root family number $O(N\log N)$, negligible against the $\asymp N^2$ sets of the root family.
+\end{proof}
+\begin{corollary}[Corner at one sixth]\label{cor:sixth}
+For every $n\ge6$, $\Prob(\ML(V_n)<\frac16)\asymp N^{-4}$, and $\liminf N^4\,\Prob(\ML(V_6)<\frac16)\ge30$, unconditionally. Equality in the second statement is conditional on the hypothesis $\mathrm C_6$ of Theorem~\ref{thm:roottori}(c).
+\end{corollary}
+\begin{remark}
+Theorem~\ref{thm:roottori}(a),(b) for $A_2$ and $B_2$ is exactly Lemmas~16 and~17 of Part~I, and the count of placements for $B_2$ is Lemma~19; one alcove argument replaces them and adds $G_2$. The ratios $|M_\Phi|/J_2(h)$ are $\frac14,\frac13,\frac12$. The earlier arithmetic-progression family has no role here. The data $N^4\,\#\{G_2\text{-plane sets with }\ML<\frac16\}/\binom N6=31.96,\,30.87,\,30.45,\,30.19$ at $N=100,200,400,800$ (excess over $30$: $1.96,0.87,0.45,0.19$) are consistent with the constant $30$.
+\end{remark}
+
+\section{\texorpdfstring{Three speeds below $\frac13$}{Three speeds below 1/3}}\label{sec:3S}
+For coprime positive $x,y$ with $x\not\equiv y\pmod3$ let $P(x,y)\in\{2x+y,\ x+2y\}$ be the one that is $\equiv1\pmod3$ (exactly one is). Kravitz \cite[Thm.~5.1]{Kravitz} gives $\ML(\{1,2,3s\})=\frac s{3s+1}$.
+\begin{theorem}[Three speeds below $\frac13$]\label{thm:3S}
+Let $V$ be a set of three positive integers with $\gcd(V)=1$. Then $\ML(V)<\frac13$ if and only if either $V=\{x,y,x+y\}$ with $x\not\equiv y\pmod3$, in which case $\ML(V)=\frac13-\frac1{3P(x,y)}$; or $V=\{1,2,3s\}$ with $s\ge1$, in which case $\ML(V)=\frac s{3s+1}$. \textup{(}For $s=1$ the two descriptions give the same set $\{1,2,3\}$.\textup{)}
+\end{theorem}
+\noindent\emph{Status.} Computer-assisted: Step~4 below is an exhaustive exact computation. The value formula of Step~1 (and the criterion $\ML<\frac13\iff x\not\equiv y$) is compiled in Lean in the development tree (Section~\ref{sec:lean}).
+\begin{proof}
+\emph{Step 1 (Schur plane).} For coprime $x,y$ the superlevel set $\{\min(\dist\alpha,\dist\beta,\dist{\alpha+\beta})\ge\frac13-r\}$, $0\le r\le\frac13$, is $\pm\bigl((\frac13,\frac13)+r\Delta\bigr)$ with $\Delta=\operatorname{conv}\{(-1,-1),(2,-1),(-1,2)\}$. The orbit of $(x,y)$ in $\T^2$ is $\{y\alpha-x\beta\in\Z\}$. Evaluating $ya-xb$ at the vertices of $r\Delta$, the least $r$ at which the orbit meets $\pm((\frac13,\frac13)+r\Delta)$ is $0$ if $x\equiv y\pmod 3$ and $\frac1{3P(x,y)}$ otherwise. Thus $\ML=\frac13-\frac1{3P}$.
+
+\emph{Step 2 (doubling planes).} Let $V=\{a,2a,w\}$ be primitive, so $\gcd(a,w)=1$. If $a\ge3$: at the times $t=(\frac13+p)/a$ the first two coordinates are $\frac13+p,\frac23+2p$, with distance $\frac13$, and $tw\equiv\frac w{3a}+\frac{wp}a$ runs over a coset of $\frac1a\Z$, which meets $[\frac13,\frac23]$; so $\ML=\frac13$ (the upper bound $\frac13$ is Lemma~9). If $a=2$, $V=\{2,4,w\}$ with $w$ odd: $t=\frac13$ works if $3\nmid w$, and $t=\frac16$ if $3\mid w$, giving $\ML\ge\frac13$. If $a=1$: $t=\frac13$ gives $\ML\ge\frac13$ unless $3\mid w$, and for $w=3s$ Kravitz gives $\frac s{3s+1}<\frac13$.
+
+\emph{Step 3 (no sporadic triples beyond $81$).} Let $v$ be primitive with $\ML(v)<\frac13$ and with no relation $k\cdot v=0$, $0<\nrm k_1\le3$. (Relations with $\nrm k_1\le2$ do not occur for distinct positive entries; those with $\nrm k_1=3$ are $2e_i-e_j$ and $e_i+e_j-e_l$ and are treated by Steps~1,~2.) Then $G(v)>\frac16$, so Part~I, Theorem~6 gives $r_1(v)<27$; put $L=r_1(v)$, so $4\le L\le26$, and let $k$ be a shortest relation (primitive). By (H), $\Lambda(k^\perp)=\frac12$ ($L$ even) or $\frac{L-1}{2L}$ ($L$ odd); in both cases $\Lambda(k^\perp)-\frac13\ge\frac{L-3}{6L}>0$, so $\ML(v)<\frac13<\Lambda(k^\perp)$ and Lemma~\ref{lem:plane} with $\nrm k_\infty\le L-1$ gives $\nrm v_\infty<3L(L-1)/(L-3)$ ($L$ odd) or $<3(L-1)$ ($L$ even). The maximum over $4\le L\le26$ is $81.8$, at $L=25$. So $\nrm v_\infty\le81$.
+
+\emph{Step 4 (finite check).} Every primitive triple with largest entry at most $81$ and $\ML<\frac13$ lies on a relation of $\ell^1$-norm $3$. This was verified by exhaustive exact integer computation, in three independent programs: all primitive triples with largest entry $\le120$ ($235{,}258$ triples, of which $1{,}685$ have $\ML<\frac13$: zero are outside the theorem, zero have a value different from the formula); all primitive triples with largest entry $\le250$ ($2{,}148{,}481$ triples, of which $7{,}224$ have $\ML<\frac13$: zero classification mismatches, zero value mismatches); and an exact count identity for $N\le2000$ (Corollary~\ref{cor:3S}(c) below). Section~\ref{sec:num}.
+\end{proof}
+The conclusion is consistent with, and possibly equivalent to, the classification of three-element distance sets of chromatic number $4$ \cite{CCH}; see Section~\ref{sec:related}.
+
+\begin{corollary}\label{cor:3S}
+\textup{(a)} \textup{(Observation~3 of Part~I.)} For $\delta\in(\frac14,\frac27)$, $\Lambda_2(3,\delta)=2$.
+
+\textup{(b)} For every $\delta\in(\frac14,\frac13)$ not of the form $\frac s{3s+1}$,
+\[\Lambda_2(3,\delta)=6\Bigl[\sum_{(x,y)}\frac1{x+y}+\sum_{s\ge2:\ \frac s{3s+1}<\delta}\frac1{3s}\Bigr],\]
+the first sum over coprime $1\le x<y$ with $x\not\equiv y\ (3)$ and $P(x,y)<1/(1-3\delta)$. \textup{(}Partial sums for $s\le7$: $2,\,6.70,\,8.890,\,13.310,\,15.783,\,20.114,\,22.215$.\textup{)}
+
+\textup{(c)} Let $E_3(N)$ be the number of $3$-subsets of $[N]$ with $\ML<\frac13$, $D(x)=\sum_{k\le x}\lfloor x/k\rfloor$ and $B_3(N)=\#\{(x,y):1\le x<y,\ x+y\le N,\ v_3(x-y)=v_3(\gcd(x,y))\}$. Then for every $N$
+\[E_3(N)=B_3(N)+D(\lfloor N/3\rfloor)-\lfloor N/3\rfloor,\qquad E_3(N)=\tfrac3{16}N^2+\tfrac13N\ln N+O(N).\]
+
+\textup{(d)} The values of $\Lambda$ on proper lines of $\R^3$ below $\frac13$ are exactly $\{\frac s{3s+1}:s\ge1\}$.
+\end{corollary}
+\begin{proof}
+(b) By Part~I, Theorem~2(d) (with $\mathrm{LRC}(2)$), $\Lambda_2(3,\delta)=6\sum_u1/\max u$ over primitive $3$-sets with $\ML(u)<\delta$, for $\delta\in(\frac14,\frac13)\setminus E_2$. By Theorem~\ref{thm:3S} these are the Schur sets (largest entry $x+y$; the condition $\ML<\delta$ reads $\frac13-\frac1{3P}<\delta$, i.e.\ $P<1/(1-3\delta)$) and the sets $\{1,2,3s\}$, $s\ge2$ (largest entry $3s$; $s=1$ is the Schur set $\{1,2,3\}$). The set $E_2$ meets $(\frac14,\frac13)$ in $\{\frac s{3s+1}\}$ by~(d). (a) For $\delta<\frac27$ only $s=1$, i.e.\ $P=4$, i.e.\ $\{1,2,3\}$, qualifies, and $6\cdot\frac13=2$. (d) The values below $\frac13$ of $\ML$ of a proper line $\R u$ are $\ML(\{\nrm{u_i}\})$; sets of at most two distinct absolute values have $\ML\ge\frac13$ (LRC for two speeds), and for three the values are those of Theorem~\ref{thm:3S}: $\frac13-\frac1{3P}=\frac{P-1}{3P}=\frac s{3s+1}$ for $P=3s+1$, and $\frac s{3s+1}$ for $\{1,2,3s\}$. (c) By dilation invariance every $3$-set with $\ML<\frac13$ is $gV'$ with $V'$ as in Theorem~\ref{thm:3S}. The Schur sets $g\{x',y',x'+y'\}=\{x,y,x+y\}$ ($x=gx'<y=gy'$) have $x'\not\equiv y'\ (3)$ iff $v_3(x-y)=v_3(g)$, and each such set arises once; their number is $B_3(N)$. The sets $g\{1,2,3s\}$, $s\ge2$, are different from them and from each other, and number $\sum_{s\ge2}\lfloor N/(3s)\rfloor=D(\lfloor N/3\rfloor)-\lfloor N/3\rfloor$. For the asymptotics, the pairs not counted by $B_3(N)$ are those with $v_3(\gcd)=k$ and $x\equiv y\pmod{3^{k+1}}$ for some $k\ge0$, i.e.\ $\bigcup_k(\Gamma_k\setminus\Gamma_{k+1}')$ with $\Gamma_k=\{3^k\mid x,\ x\equiv y\ (3^{k+1})\}$ of index $3^{2k+1}$ and $\Gamma'_{k+1}=(3^{k+1}\Z)^2\subset\Gamma_k$ of index $3^{2k+2}$. Each lattice count in the triangle $\{0<x<y,\ x+y\le N\}$ (area $N^2/4$) is area/index $+O(N/3^k+1)$ (a lattice $\Gamma\subset\Z^2$ whose shortest nonzero vector has length $\ge3^k$ has $\operatorname{area}/\det\Gamma+O(N/3^k+1)$ points in a convex region of diameter $\le2N$), and is empty for $3^k>N$. Summing, the excluded pairs number $\frac{N^2}4\cdot\frac14+O(N)$, so $B_3(N)=\frac3{16}N^2+O(N)$; with $D(m)=m\ln m+(2\gamma-1)m+O(\sqrt m)$ (Dirichlet) this gives $E_3(N)=\frac3{16}N^2+\frac13N\ln N+O(N)$.
+\end{proof}
+
+
+\begin{theorem}[Scaling law at $\frac13$, three speeds]\label{thm:phi}
+For every fixed $a\ge0$, $N\,\Prob\bigl(\ML(V_3)<\frac13-\frac aN\bigr)\to\Phi(a)$, where
+\[\Phi(a)=\frac{27}{2\pi^2}\sum_{g\ge1}\frac{A\bigl(g/(3a)\bigr)}{g^2},\qquad A(r)=\begin{cases}r^2/4,&0\le r\le1,\\ \tfrac12-\tfrac{(2-r)^2}4,&1\le r\le2,\\ \tfrac12,&r\ge2,\end{cases}\]
+and $A(\infty):=\frac12$ \textup{(}so $\Phi(0)=\frac98$\textup{)}. In particular $\Phi(a)=\frac98$ for $a\le\frac16$ and $\Phi(a)\sim\frac{9\ln2}{2\pi^2a}$ as $a\to\infty$.
+\end{theorem}
+\noindent\emph{Status.} Computer-assisted, through Theorem~\ref{thm:3S}.
+\begin{proof}
+By Theorem~\ref{thm:3S}, up to the $O(N\log N)$ sets $g\{1,2,3s\}$, the $3$-sets with $\ML<\frac13$ are the sets $\{x,y,x+y\}$ with $x'\not\equiv y'\ (3)$ ($g=\gcd(x,y)$), for which $\frac13-\ML=\frac1{3P(x',y')}=\frac g{3P(x,y)}$. So $\ML<\frac13-\frac aN$ iff $P(x,y)<gN/(3a)$, i.e.\ $P(x/N,y/N)<g/(3a)$. Count ordered pairs $(x,y)$ with $x+y\le N$ and halve (unordered sets). Of the $8$ admissible classes of $(x',y')\bmod3$, six have $x'\not\equiv y'$: three with $P=x'+2y'$ and three with $P=2x'+y'$. By (E) applied for each $g$ to the triangle $\{X,Y\ge0,\ X+Y\le1\}\cap\{X+2Y<r\}$ with $r=g/(3a)$ (and to the mirror region for $2X+Y$, which has the same area $A(r)$), and then summed over $g$ using $A\le\frac12$ and $\sum g^{-2}<\infty$ (dominated convergence), the number of such ordered pairs is $\bigl(\frac38\cdot2\cdot\frac6{\pi^2}\sum_gg^{-2}A(g/3a)+o(1)\bigr)N^2$. Dividing the unordered count by $\binom N3\sim N^3/6$ and multiplying by $N$ gives $\Phi(a)$. The area of $\{X,Y\ge0,\ X+Y\le1,\ X+2Y<r\}$ is $r^2/4$ for $r\le1$, $\frac12-\frac{(2-r)^2}4$ for $1\le r\le2$ and $\frac12$ for $r\ge2$. At $a\to0$: $\frac{27}{2\pi^2}\cdot\frac{\pi^2}6\cdot\frac12=\frac98$. For $a\to\infty$, $\sum_gg^{-2}A(g/3a)\sim\frac1{3a}\int_0^\infty A(r)r^{-2}dr=\frac{\ln2}{3a}$ since $\int_0^\infty A(r)r^{-2}dr=\frac14+(\ln2-\frac12)+\frac14=\ln2$.
+\end{proof}
+The law interpolates the corner constant $\frac98$ of Part~I and the staircase blow-up $\Lambda_2(3,\frac13-\eta)\sim\frac{9\ln2}{2\pi^2\eta}$ of the $c=2$ range.
+
+\section{The tail of the typical gap}\label{sec:tail}
+Let $G(v)=\frac12-\ML(v)$ and $\mu(v)$ as in Part~I, Theorem~6. For $y\in\R^n\setminus0$ let $f_y$ be the density of $y\cdot X$, $X$ uniform on $[0,1]^n$, so $f_y(0)=\operatorname{vol}_{n-1}([0,1]^n\cap y^\perp)/\lvert y\rvert_2$, homogeneous of degree $-1$. Put
+\begin{align*}I_n&=\int_{\nrm y_1<1}f_y(0)\,dy=\int_{[0,1]^n}\frac{\operatorname{vol}_{n-1}(B_1^n\cap x^\perp)}{\lvert x\rvert_2}\,dx,\\ c_n&=\frac{I_n}{2(2^n-1)\zeta(n)}=2^{-(n+1)}I_n\prod_{p>2}(1-p^{-n}),\qquad c_n^\mu=\frac{I_n}{2^n\zeta(n)}.\end{align*}
+\begin{theorem}[Tail of the typical gap]\label{thm:tail}
+Let $n\ge3$. \textup{(a)} $\Lambda_1(n,\frac12-s)\sim c_ns^{-(n-1)}$ as $s\downarrow0$.
+
+\textup{(b)} There are $c,C>0$ depending on $n$ such that for $N\ge N_0(n)$ and all $0<s\le\frac16$
+\[c\min\bigl(1,s^{-(n-1)}/N\bigr)\le\Prob(G(V)>s)\le\Prob(\mu(V)>s)\le C\min\bigl(1,s^{-(n-1)}/N\bigr).\]
+
+\textup{(c)} $\displaystyle\lim_{R\to\infty}R^{n-1}\limsup_{N\to\infty}\Prob\bigl(N^{\frac1{n-1}}G(V)>R\bigr)=\lim_{R\to\infty}R^{n-1}\liminf_{N\to\infty}\Prob\bigl(N^{\frac1{n-1}}G(V)>R\bigr)=c_n$, and the same with $\mu$ and $c_n^\mu$.
+\end{theorem}
+\noindent\emph{Status.} Proved. Part~(b) is the open problem (G1) of Part~I. If $N^{1/(n-1)}G$ converges in law to $Y$, then $\Prob(Y>R)\sim c_nR^{-(n-1)}$; the law itself (G4) is not proved.
+
+\emph{Tools.} (D) For a primitive sublattice $L\subset\Z^n$ of rank $d$ with all successive minima $\ge1$, $\#(L\cap[1,N]^n)=\operatorname{vol}_d([1,N]^n\cap\R L)/\det L+O_n(N^{d-1})$ (Davenport's lemma in a reduced basis; see also Barroero--Widmer \cite{BW}; theorem numbers not verified). (S) The number of primitive $2$-dimensional sublattices of $\Z^n$ with determinant $\le Y$ is $\le C_nY^n$ (asymptotics by Schmidt \cite{Schmidt}; an elementary proof: a reduced basis $b_1,b_2$ has $\lvert b_1\rvert\asymp R_1\le(2Y)^{1/2}$ and $b_2$ lies in a cylinder of length $\lesssim R_1$ and radius $\lesssim Y/R_1\ge\sqrt{Y/2}\ge1$ about $\R b_1$, giving $\lesssim R_1(Y/R_1)^{n-1}$ choices; sum $R_1^n\cdot R_1(Y/R_1)^{n-1}$ over dyadic $R_1\le\sqrt Y$). (B) Banaszczyk's transference \cite{Banaszczyk}: $\lambda_i(L)\lambda_{m-i+1}(L^*)\le m$ and covering radius $\le\frac{\sqrt m}2\lambda_m$ for a lattice of rank $m$ (as used in Part~I).
+\begin{proof}
+Let $L:=1/(2s)$ and $L_v=v^\perp\cap\Z^n$.
+
+\emph{Step 1: part (a).} $f_y(0)$ is bounded on the $\ell^1$-sphere ($\le n/\nrm y_1$) and continuous off a null set, hence Riemann integrable on dilates. Odd primitive vectors have density $\frac1{\zeta(n)}\frac{2^{n-1}}{2^n-1}=\frac12\prod_{p>2}(1-p^{-n})$ among primitive vectors, equidistributed in the $2^n-1$ nonzero classes mod $2$. By Theorem~2(a) of Part~I, $\Lambda_1(n,\frac12-s)=\sum f_k(0)$ over odd primitive $k$ modulo $\pm$ with $\nrm k_1<L$, which is asymptotically $\frac12\cdot\frac12\prod_{p>2}(1-p^{-n})\,L^{n-1}I_n$ as $L\to\infty$. With $L=\frac1{2s}$ this is $c_ns^{-(n-1)}$.
+
+\emph{Step 2: two relations are rare.} Let $A_X$ be the event that $v$ satisfies two linearly independent relations of Euclidean norm $\le X$. Then $\Prob(A_X)\le C(X^{2n-2}/N^2+X^{2n}/N^3)$. Indeed, sum over saturated rank-$2$ sublattices $M$ with $\lambda_2(M)\le X$, so $D=\det M\lesssim X^2$; by (D), $\Prob(v\perp M)\le C/(N^2D)+C/N^3$, and by (S) the dyadic sum is $\lesssim\sum_DD^n(1/(N^2D)+1/N^3)$.
+
+\emph{Step 3: lower bound.} Let $K$ be the set of odd primitive $k$ modulo $\pm$ with $\nrm k_1<L$ and $X_K=\#\{k\in K:k\cdot v=0\}$. Each such $k$ forces $G(v)\ge\frac1{2\nrm k_1}>s$ (Part~I, Theorem~6), so $\Prob(G>s)\ge\Prob(X_K\ge1)$. By (D) and Step~1, $\E X_K=N^{-1}\sum_Kf_k(0)+O(L^n/N^2)\asymp L^{n-1}/N$ for $L\ll N$. Off $A_L$ we have $X_K\le1$, so $\Prob(X_K\ge1)\ge\E X_K-\E[X_K\mathbf 1_{A_L}]$. For $n\ge4$, $\E[X_K\mathbf 1_{A_L}]\le\sum_M(L^2/D)^2\bigl(C/(N^2D)+C/N^3\bigr)\lesssim L^{2n-2}/N^2+L^{2n}/N^3$ (pairs in $M$ number $\lesssim(L^2/D)^2$ as $\lambda_2(M)\le L$). For $n=3$ this pair sum carries a logarithm; instead, on $A_L$ the vector $v$ is parallel to $w=k\times k'$ with $\lvert w\rvert\lesssim L^2$, and $X_K\le\#\{\text{primitive }k\in w^\perp,\ \lvert k\rvert\le L\}\lesssim L^2/\lvert w\rvert$, so $\E[X_K\mathbf 1_{A_L}]\lesssim\sum_{\lvert w\rvert\lesssim L^2}\frac{L^2}{\lvert w\rvert}\cdot\frac1{\lvert w\rvert_\infty N^2}\lesssim L^4/N^2$. In both cases the error is $\ll L^{n-1}/N$ once $L\le\varepsilon N^{1/(n-1)}$ with $\varepsilon$ small. Hence $\Prob(G>s)\ge cL^{n-1}/N$ for $CN^{-1/(n-1)}\le s\le s_0$. For smaller $s$ use monotonicity; for $s\in[s_0,\frac16]$ use Part~I, Theorem~7(iii). The upper bound is Theorem~7(i) of Part~I. This proves (b).
+
+\emph{Step 4: upper bound for (c).} Let $G(v)>s$. Then $r_1(v)<n^2L$ (Part~I, Theorem~6). Fix $C'\ge n^2$ and work off $A_{C'L}$, so $\lambda_2(L_v)>C'L$; the shortest relation $k$ is then unique up to sign. Let $W=k^\perp$. The orbit lies in $T_W$, so $G(W)\le G(v)\le G(W)+\mu_W(v)$ (Lemma~\ref{lem:lip}), where $\mu_W(v)$ is at most the Euclidean covering radius of the projection of $W\cap\Z^n$ to $W\cap v^\perp$, a lattice of rank $n-2$ whose dual is $\pi_W(L_v)$. Now $\lambda_1(\pi_WL_v)=\min_{k'\notin\Z k}\operatorname{dist}(k',\R k)\ge\lambda_2-\lvert k\rvert/2\ge C'L/2$ (replace $k'$ by $e=k'-jk$ with $j$ the nearest integer; $e$ is independent of $k$, so $\lvert e\rvert\ge\lambda_2$). By (B) in rank $n-2$, $\mu_W(v)\le2(n-2)^{3/2}s/C'=:\varepsilon s$. So $G(W)>(1-\varepsilon)s$: $k$ is odd and $\nrm k_1<L/(1-\varepsilon)$ by (H). Therefore
+\[\Prob(G>s)\le\Prob(A_{C'L})+\sum_{k\text{ odd},\,\nrm k_1<L/(1-\varepsilon)}\Prob(k\cdot v=0).\]
+
+\emph{Step 5: conclusion.} Put $s=RN^{-1/(n-1)}$, so $L^{n-1}/N=(2R)^{-(n-1)}$. By Steps~1--4, $R^{n-1}\Prob(N^{1/(n-1)}G>R)=c_n(1+O(\varepsilon))+O_{C'}(R^{-(n-1)})+o_{N\to\infty}(1)$ from above, and $\ge c_n-O(R^{-(n-1)})-o(1)$ from below (Step~3 with $K$ and the same computation). Let $N\to\infty$, then $R\to\infty$, then $C'\to\infty$. For $\mu$ replace ``odd'' by ``any parity'': the analogue of (H) is that the covering radius of $T_{k^\perp}$ is $\frac1{2\nrm k_1}$ for every primitive $k$, and the density of primitive vectors replaces that of odd ones.
+\end{proof}
+\begin{remark}
+\emph{Values.} $I_2=4\ln2$, so $c_2=4\ln2/\pi^2=0.2809$; numerically $I_3=1.6916$, $I_4=0.8673$, $I_5=0.3634$ (two independent Monte Carlo formulas and a formula-free window estimator agree within $1.1$ standard errors), giving $c_3=0.10052\pm0.00002$, $c_4=0.02671\pm0.00001$, $c_5=0.005653\pm0.000001$; an independent extrapolation of the exact partial sums gives $c_4=0.0266\pm0.0004$. The values are computed, not proved. For $n=2$ the statement (a) is the exact sum of Part~I. The estimate $c_4\approx0.034$ written in an earlier internal draft was wrong by $28\%$ and is not used. The finite sums $\Lambda_1(n,\frac12-s)s^{n-1}$ are within $0.3\%$ of $c_n$ at $s=0.005$--$0.01$ ($n=3,4$) and within $0.2\%$ at $s=0.0005$ ($n=2$).
+\end{remark}
+
+\section{\texorpdfstring{Limits at every $\delta$}{Limits at every delta}}\label{sec:master}
+Let $e(\delta)=s(\delta)-1$; by Lemma~\ref{lem:corank-exact} it is the least codimension of a proper rational subspace with $\Lambda\le\delta$. Let $\mathcal L(\delta)$ be the set of proper rational $W$ of codimension $e(\delta)$ with $\Lambda(W)\le\delta$ that lie in no diagonal $\{x_i=x_j\}$. By (F) and minimality of $e(\delta)$, these are exactly the proper non-diagonal leaves of $\mathcal W(\delta)$ of that codimension (if $W\subset W'\in\mathcal W(\delta)$ then $W'$ is proper with $\Lambda(W')\le\delta$, so $\operatorname{codim}W'\ge e(\delta)$, hence $W'=W$); in particular $\mathcal L(\delta)$ is finite. Here $p_W=\operatorname{vol}_d(W\cap[0,1]^n)/\det(W\cap\Z^n)$ is the constant of Part~I, Section~1.1, so that $\#(W\cap\Z^n\cap[1,N]^n)=p_WN^d+O_W(N^{d-1})$, with $d=\dim W$; $p_W=0$ if $W$ misses the open positive orthant. For $W$ with $\Lambda(W)=\delta$ let $M(W)=\{y\in T_W:\min_i\dist{(By)_i}=\delta\}$ be its maximiser set and, if it exists, let $\theta_W$ be the density, among $v\in W\cap\Z^n\cap[1,N]^n$, of the \emph{deficient} points $\ML(v)<\Lambda(W)$.
+\begin{theorem}[Limits at every level]\label{thm:master}
+\textup{(i)} For every $\delta\in(0,\frac12)$, with no exceptional set, $N^{e(\delta)}\Prob(\ML(V)\le\delta)\to\sum_{W\in\mathcal L(\delta)}p_W$.
+
+\textup{(ii)} \textup{(conditional)} If $\theta_W$ exists for every $W\in\mathcal L(\delta)$ with $\Lambda(W)=\delta$, then $N^{e(\delta)}\Prob(\ML(V)<\delta)\to\sum_{\Lambda(W)<\delta}p_W+\sum_{\Lambda(W)=\delta}\theta_Wp_W$, the left limit of the step function in \textup{(i)} plus a $\theta$-weighted fraction of its jump.
+
+\textup{(iii)} If $M(W)$ is finite, then $\theta_W$ exists and is rational: $\theta_W=1-\lvert\mathcal H_W\rvert/J_d(Q)$, where $d=\dim W$, $Q$ is the lcm of the orders of the points of $M(W)$, and $\mathcal H_W$ is the set of classes $u\bmod Q$ of primitive $u$ with $u\equiv\lambda\,q_yy\pmod{q_y}$ for some $y\in M(W)$ of order $q_y$ and some unit $\lambda$.
+\end{theorem}
+\noindent\emph{Status.} (i) and (iii): proved. (ii): proved as a conditional statement. The existence of $\theta_W$ in general, and the statement that $\theta_W=0$ whenever $M(W)$ contains a relatively open piece of a codimension-$1$ subtorus coset, are \emph{not} established here (Section~\ref{sec:open}).
+\begin{proof}
+(i) By (F) every $v\in[N]^n$ with distinct entries and $\ML(v)\le\delta$ lies in a proper leaf, of codimension $e\ge e(\delta)$ (Theorem~\ref{thm:stairU}); leaves of larger codimension, pairwise intersections and diagonal leaves (which contain no vector with distinct entries) contribute $O(N^{n-e(\delta)-1})$. Every lattice point of a leaf of codimension $e(\delta)$ has $\ML\le\Lambda(W)\le\delta$, so all of them are counted: $p_WN^{n-e(\delta)}+O(N^{n-e(\delta)-1})$ each. No point has to be excluded, so there is no exceptional set.
+
+(ii) The same decomposition: a point of $W$ with $\Lambda(W)<\delta$ has $\ML<\delta$, and one with $\Lambda(W)=\delta$ is counted iff it is deficient.
+
+(iii) Since $M(W)$ is finite, each of its points is a strict local maximum of a piecewise linear function with rational data, so it is cut out by $d$ independent equations $(\pm w_i\mp w_j)\cdot y\in\Z$, and is rational. Deficiency depends only on the primitive part $u'$ of $u$ (dilation invariance). A primitive $u'$ meets $y=c/q$ of exact order $q$ iff $u'\equiv\lambda c\pmod q$ with $\lambda$ a unit (as in the proof of Theorem~\ref{thm:roottori}(b)), so $u'$ is non-deficient iff $u'\bmod Q$ lies in the set of classes given by the points of $M(W)$. The $d$-dimensional version of (E) (same proof, with $J_d$) equidistributes primitive $u'$ in dilated convex regions over the $J_d(Q)$ admissible classes; summing over the dilation factor $g$ with weights $g^{-d}/\zeta(d)$ gives the same density for all lattice points.
+\end{proof}
+Statement (i) removes the hypothesis $\delta\notin E_c$ from Theorem~1(c) of Part~I when ``$<$'' is replaced by ``$\le$''. Under (iii), the corner question at a step point $\delta=\kappa(c)$ becomes: does some critical leaf have $\theta_W>0$? For the root tori of Section~\ref{sec:RT}, $M(W)$ is finite and (iii) is Theorem~\ref{thm:roottori}(b).
+
+\section{\texorpdfstring{Four random distances: the corner $\frac13$ and the chromatic number}{Four random distances: the corner 1/3 and the chromatic number}}\label{sec:chi}
+Let $G(\Z,D)$ be the distance graph of Part~I, Corollary~5.
+\begin{theorem}[Corner at one third, four speeds]\label{thm:E4}
+For $n=4$, $\;N\,\Prob(\ML(V)<\frac13)\to\dfrac92+\dfrac{3\zeta(3)}{\pi^2}=4.865381\ldots$ \textup{(}Part~I, Section~8 had left this limit undetermined\textup{)}.
+\end{theorem}
+\noindent\emph{Status.} Proved. The Schur-leaf steps below were re-derived by an independent AI pass; numerical support in Section~\ref{sec:num}.
+\begin{proof}
+By (F) with $\delta=\frac13$ and (H), the leaves of codimension $1$ are the hyperplanes $k^\perp$ with $\nrm k_1=3$: the $12$ \emph{Schur hyperplanes} $x_l=x_i+x_j$ (each with $p_W=\frac12$) and the $12$ \emph{doubling hyperplanes} $x_j=2x_i$. Leaves of codimension $\ge2$ carry $O(N^2)$ vectors, i.e.\ probability $O(N^{-2})$.
+
+\emph{Schur hyperplanes.} Points are $(x,y,x+y,w)$ up to order, and $M(W)=\{\pm(\frac13,\frac13)\}\times\{\dist\gamma\ge\frac13\}$ (Part~I, Lemma~16). A point is bad ($\ML<\frac13$) iff its orbit misses $M(W)$. Let $g=\gcd(x,y)$, $x=gx'$, $y=gy'$. If $x'\not\equiv y'\ (3)$ the point is bad (Lemma~16), a proportion $\frac68=\frac34$ of the primitive classes mod $3$. If $x'\equiv y'\not\equiv0$ ($\frac28=\frac14$ of the classes), the orbit meets $(\frac13,\frac13)$ exactly at $t_k=(\frac m3+k)/g$, $k\in\Z/g$, with $mx'\equiv1\ (3)$; these are $g$ times per period, and the images under $t\mapsto-t$ give the same distances. At $t_k$ the last coordinate is $\frac{(m+3k)w}{3g}$. The point is bad iff for every $k$ this has distance $<\frac13$ from $\Z$. Put $d=\gcd(g,w)$, $w=dw'$, $g=da'$. Then the values $\frac{(m+3k)w'}{3a'}=\frac{mw'}{3a'}+\frac{kw'}{a'}$ run over a full coset $c+\frac1{a'}\Z/\Z$. If $a'\ge3$ the spacing is $\le\frac13$ and the coset meets $[\frac13,\frac23]$: not bad. If $a'=2$ then $w'$ is odd and $c\in\{\frac16,\frac12,\frac56\}$ (for $m=1$; $\pm$ for $m=2$), and the coset $\{c,c+\frac12\}$ contains $\frac12$, $\frac23$ or $\frac13$ respectively, of distance $\ge\frac13$: not bad. If $a'=1$ ($g\mid w$) the only value is $\frac{mw'}3$, of distance $<\frac13$ iff $3\mid w'$. So the point is bad iff $3g\mid w$. For $w$ uniform on $[N]$ and independent of $(x,y)$ up to negligible terms, this has probability $\frac1{3g}$, and by (E) the proportion of primitive pairs with $\gcd=g$ is $\frac6{\pi^2g^2}$. Hence the bad proportion on a Schur hyperplane tends to
+\[\theta_A(4)=\tfrac34+\tfrac14\sum_{g\ge1}\frac6{\pi^2g^2}\cdot\frac1{3g}=\tfrac34+\frac{\zeta(3)}{2\pi^2}.\]
+
+\emph{Doubling hyperplanes.} Points are $(a,2a,w_1,w_2)$ and $M(W)=\{\alpha\in\{\frac13,\frac23\}\}\times\{\dist{\gamma_j}\ge\frac13\}$. The orbit reaches $\alpha=\frac13$ at $t=(\frac13+p)/a$, and there $(tw_1,tw_2)$ runs over the coset $c+H$ of the cyclic subgroup $H=\langle(w_1,w_2)/a\rangle\subset\T^2$. A bad point has $c+H$ disjoint from the cube $C=[\frac13,\frac23]^2$. Take a continuous $\psi\ge0$ supported in $\operatorname{int}C$ with $\int\psi=1$ and a product Fej\'er mean $\sigma_K\psi$ with $\lVert\sigma_K\psi-\psi\rVert_\infty\le\frac12$ and frequencies $\nrm m_\infty\le K=K_0$ (absolute). If $H^\perp$ had no nonzero element of height $\le K_0$, the average of $\sigma_K\psi$ over any coset of $H$ would be $\widehat{\sigma_K\psi}(0)=1$, so the average of $\psi$ would be $\ge\frac12$ and the coset would meet $C$. So a bad point has $m\cdot w\equiv0\pmod a$ for some $0<\nrm m_\infty\le K_0$; for fixed $m$ this has probability $\le2K_0/a$ for $a\le N$. Summing over $a\le N/2$ and the $N^2$ choices of $w$, the bad points number $O(N^2\log N)=o(N^3)$.
+
+Altogether $N\Prob(\ML<\frac13)\to12\cdot\frac12\cdot\theta_A(4)=6\theta_A(4)=\frac92+\frac{3\zeta(3)}{\pi^2}$.
+\end{proof}
+
+\begin{theorem}[Chromatic number, $n=4$]\label{thm:chi}
+Let $n=4$ and $V$ uniform. \textup{(a)} $N\,\Prob(\chi(G(\Z,V))\ge4)\to\frac92+\frac{3\zeta(3)}{\pi^2}$, and $\Prob(\chi\ge5)=O(N^{-2})$.
+
+\textup{(b)} $c\,\ln N/N^3\le\Prob(\chi(G(\Z,V))\ge5)\le C/N^2$ for $N\ge N_0$, and $\chi(G(\Z,\{1,3,4,7\}))=4$ \textup{(}the lower bound because $\{3,4,7\}$ is a Schur triple with $3\not\equiv4\pmod3$\textup{)}.
+\end{theorem}
+\noindent\emph{Status.} Proved, given Theorem~\ref{thm:E4}; (a) uses an exact computer check only as a corroboration. (The chromatic constant for $n\ge5$ is \emph{not} established, Section~\ref{sec:open}.)
+\begin{proof}
+(a) Since $\chi\le\lceil1/\ML\rceil$ \cite{Czerwinski} (Part~I, proof of Corollary~5), $\{\chi\ge4\}\subset\{\ML<\frac13\}$, and by the proof of Theorem~\ref{thm:E4} the part of $\{\ML<\frac13\}$ off the Schur hyperplanes has probability $o(1/N)$. On a Schur hyperplane, write $V=\{gx',gy',g(x'+y'),w\}$. If $x'\not\equiv y'\ (3)$, then $\chi\ge4$: the triangle argument of Part~I, Corollary~5, which is compiled in Lean (Section~\ref{sec:lean}). If $x'\equiv y'\not\equiv0$ then $\ML<\frac13\iff3g\mid w$, and we show that then $\chi\ge4$. A proper $3$-colouring $c$ of $G(\Z,\{x',y',x'+y'\})$ satisfies $c(m+x')=c(m+y')$ (two triangles share the edge $\{m,m+x'+y'\}$), hence has period $y'-x'$, and $c(m),c(m+x'),c(m+2x')$ are pairwise distinct, so $3x'$ is a period; likewise $3y'$; as $\gcd(3x',3y',y'-x')=3$, $c$ has period $3$ and is injective on residues mod $3$ (because $3\nmid x'$). For $G(\Z,g\{x',y',x'+y'\})$, which is a disjoint union over $\rho\bmod g$ of copies, every proper $3$-colouring is $c(g\ell+\rho)=\pi_\rho(\ell\bmod3)$ with permutations $\pi_\rho$ of $\Z/3$. If $3g\mid w$, say $w=gq$ with $3\mid q$, then $c(m+w)=\pi_\rho(\ell+q)=\pi_\rho(\ell)=c(m)$ for $m=g\ell+\rho$: no proper $3$-colouring exists. So on the Schur hyperplanes $\chi\ge4\iff\ML<\frac13$, and the limit is that of Theorem~\ref{thm:E4}. The bound $\Prob(\chi\ge5)\le\Prob(\ML<\frac14)=O(N^{-2})$ is Part~I, Corollary~5 with $k=4$.
+
+(b) Upper bound as in (a). Lower bound: for $D''=\{1,2,3,4k\}$ any $4$-colouring gives four consecutive integers (pairwise adjacent: differences $1,2,3$) distinct colours, hence has period $4$, which contradicts the distance $4k$; so $\chi\ge5$, and the same for dilates $gD''$ (a disjoint union of $g$ copies). These give $\gg N\ln N$ four-element sets in $[N]$ with $\chi\ge5$, i.e.\ probability $\gg\ln N/N^3$. For $\{1,3,4,7\}$ the colouring $c(m)=(m\bmod2)+2(\lfloor m/4\rfloor\bmod2)$ is proper (the distances $1,3,7$ are odd; the distance $4$ flips $\lfloor m/4\rfloor\bmod2$ and preserves parity), so $\chi\le4$; and $\chi\ge4$ because $G(\Z,\{3,4,7\})\subset G(\Z,\{1,3,4,7\})$ with $\{3,4,7\}=\{x,y,x+y\}$ coprime and $3\not\equiv4\pmod3$ (Part~I, Corollary~5, in Lean as \texttt{schur\_\allowbreak chromaticNumber}); the set has $\ML=\frac15$, so the colouring staircase and the loneliness staircase decouple at $k=4$.
+\end{proof}
+\begin{observation}[computed, not proved]\label{obs:chi}
+(1) Chromatic number against loneliness, $n=4$: in $1482$ decided cases (of $1562$ tested; $80$ were undecided at the search cap; $g\le3$, $x'\equiv y'\bmod 3$ coprime $x'<y'\le14$, $w\le40$) a window search finds $\chi\ge4$ iff $3g\mid w$, and $\ML<\frac13$ iff $3g\mid w$, with no disagreement. (2) For $n=5$ the chromatic analogue of $\pi_g(2)$ (the probability that two further distances $w_1,w_2$ mod $3g$ cover the colouring system) equals the loneliness probability $\pi_g(2)$ for every $g\le10$, pair by pair; this suggests the chromatic and loneliness corner constants coincide at $n=5$, but equality is unproved and the constant for $n\ge5$ is open. (3) For the lines $\{a,b,a+b,2a+b\}$, $a\ne b$ coprime, $a,b\le12$ ($90$ lines): the $59$ lines with exactly one even element have $\chi=4$ (explicit periodic $4$-colourings, verified); the $31$ lines with $a$ odd and $b$ even all have $\chi\ge5$ (unsatisfiability certificates from two solvers); $\chi=5$ was not checked by a $5$-colouring. If the pattern persists, $\Prob(\chi\ge5)\asymp N^{-2}$ for $n=4$.
+\end{observation}
+
+\section{Numerical and computer-assisted evidence}\label{sec:num}
+All programs are exact integer Rust programs (single files, no dependencies; the SAT parts call an external solver); they are archived in the \texttt{code/} folder. The exact $\ML$ is computed from the candidate times $k/(v+v')$ as in Part~I and cross-checked by a self-test (nine control sets and $2000$ random sets, no mismatch). The predictions listed were written down before the runs; the one prediction that failed is reported below.
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{9.6cm}@{}}
+\toprule
+test & result\\
+\midrule
+Theorem~\ref{thm:3S}, triples $\le120$ & $235{,}258$ primitive triples, $1{,}685$ with $\ML<\frac13$; $0$ sporadic; $0$ value mismatches; counts of triples with $\ML=\frac s{3s+1}$, $s=1..12$: $1,4,3,7,5,10,6,11,7,16,9,19$, equal to the formula; negative control (threshold $\frac25$): $11{,}945$ sporadic, as it must\\
+Theorem~\ref{thm:3S}, triples $\le250$ & $2{,}148{,}481$ triples, $7{,}224$ with $\ML<\frac13$, $0$ classification and $0$ value mismatches (independent program)\\
+Lemma~\ref{lem:plane} & $900{,}978$ pairs $(v,k)$ with $\ML(v)<\Lambda(k^\perp)$, $\nrm v_\infty\le150$, $\nrm k_\infty\le14$: $0$ violations, worst ratio exactly $1$ at $v=(2,4,9)$, $k=(3,3,-2)$. Random: $2000$ primitive $k$, $\nrm k_1\in[4,30]$, $100{,}000$ pairs, $78{,}751$ below $\Lambda$: $0$ violations; maximum ratio $1.000000$ at $k=(6,-11,-11)$, $v=(-495,-118,-152)$; negative control ($\nrm k_\infty/4$): $45{,}832$ violations\\
+Theorem~\ref{thm:phi}, $N=12000$ & $N\Prob$ against $\Phi(a)$: $a=0.05$: $1.12639/1.12500$; $0.2$: $1.08839/1.08700$; $0.5$: $0.55629/0.55506$; $1$: $0.29798/0.29708$; $2$: $0.15420/0.15327$; $5$: $0.06318/0.06244$; the gap at $a=0.05$ is $0.0046,0.0025,0.0014$ at $N=3000,6000,12000$\\
+Theorem~\ref{thm:roottori} & vertex enumeration: maximiser sets as stated, with $2,4,12$ points; deficient fractions of coprime pairs in a box $0.7465,\,0.6707,\,0.4999$ (predicted $\frac34,\frac23,\frac12$), no mismatch with the residue rule; controls with perturbed forms exceed $\frac1h$. $G_2$ corner: $31.96,30.87,30.45,30.19$ at $N=100..800$ (predicted limit $30$)\\
+Theorem~\ref{thm:tail} & $I_2=4\ln2$ exactly; $I_3=1.69162\pm.00033$, $I_4=0.867282\pm.000111$, $I_5=0.363441\pm.000036$ (Monte Carlo, two formulas and a window estimator); $c_3=0.10052$, $c_4=0.02671$, $c_5=0.005653$. Exact sums $\Lambda_1(n,\frac12-s)$: $n=3$: $1006.192208$ at $s=0.01$ ($s^2$-normalised $0.10062$), $4011.6635$ at $s=0.005$; $n=4$: $26754.061066$ at $s=0.01$; the control $\Lambda_1(2,0.49)=27.189059$ is reproduced\\
+Theorem~\ref{thm:E4}, $n=4$ & partial sums of $6\theta_A(4)$ with $g\le400$: $4.86538$ (truncation $\le4\cdot10^{-4}$); Monte Carlo $N\Prob=4.9455\pm.0497,\ 4.9890\pm.0865,\ 4.9050\pm.1566$ at $N=10^4,3\cdot10^4,10^5$, against $4.865+25\ln N/N=4.888,4.874,4.868$ (the coefficient $25$ is a heuristic fitted to earlier exact data, not a theorem: deviations $+1.2,+1.3,+0.2$ standard errors)\\
+Observation~\ref{obs:chi} & as listed there; for $n=5$, $g\le10$: the proportions of unsolvable pairs mod $3g$ are $\frac59,\frac{15}{36},\frac{41}{81},\frac{47}{144},\frac{69}{225},\frac{111}{324},\frac{113}{441},\frac{119}{576},\frac{221}{729},\frac{151}{900}$, identical for $\chi$ and $\ML$; independent SAT confirmation on $1062$ cases, $0$ mismatches\\
+\bottomrule
+\end{tabular}
+\caption{Computations supporting the statements. Counts are exact; ``MC'' means Monte Carlo.}\label{tab:num}
+\end{table}
+\emph{A failed prediction.} The value of $c_4$ had been estimated by hand as $0.034$ with a pre-registered range $[0.028,0.040]$; the computation gives $0.0267$ (and an independent extrapolation $0.0266\pm0.0004$), outside the range. The theorem does not depend on the estimate. For $c_3$ the pre-registered range $[0.090,0.112]$ contains $0.1005$.
+
+\emph{Part~I, Section~8.} The drift in the row $n=4$, $\delta=\frac13$ is the convergence to the limit of Theorem~\ref{thm:E4}. For the row $n=4$, $\delta=0.30$: $0.30$ is, \emph{conditionally on the classification of $2$-dimensional subtori of $\T^4$ below $\frac13$ in \cite[Thm.~1.4]{YGKB}}, a step point of $E_2$ (the value of $\ML$ on a family of such subtori), so Theorem~1(c) of Part~I does not apply there, and the excess over the plateau $\frac{692}{15}\approx46.13$ expected on $(\frac27,\frac3{10})$ is a corner term (of the order of $12$ by the data, not computed). The value $\frac{692}{15}$ is \emph{conditional}: it is $24\sum_Fc_F$ over the classification of $2$-dimensional subtori of $\T^4$ below $\frac13$ in \cite[Thm.~1.4]{YGKB}, which we did not re-prove; on $(\frac14,\frac27)$ the value is $14$ (the data are $14+220/N$, $N\le400$). At $N=300$ the exact class shares at $\delta=\frac{59}{200}$ were $0.173,0.130,0.409,0.158,0.130$ against the predicted $0.1734,0.1301,0.4075,0.1590,0.1301$.
+
+\subsection{Lean status}\label{sec:lean}
+The following statements were compiled in the author's development tree (Lean~4, Mathlib), with only the axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}, as reported by an axiom audit of each module. Here \texttt{Lonely} $V\,\delta$ means $\exists t\,\forall v\in V:\ \delta\le\dist{tv}$ and \texttt{IsML} means that $\ML(V)=M$. \emph{No clean-copy continuous-integration build has been run; none is claimed.} The Lean statements were written by AI and their fidelity to the statements above has not been checked by a human.
+\begin{itemize}
+\item Lemma~\ref{lem:trivial}: \texttt{ML\_\allowbreak gt\_\allowbreak inv\_\allowbreak two\_\allowbreak card} ($\ML(V)>\frac1{2\lvert V\rvert}$ for $\lvert V\rvert\ge2$) and the sharpness at one speed.
+\item (H) of Part~I: \texttt{hyp\_\allowbreak odd}, \texttt{hyp\_\allowbreak even}: the maximum of $\min_i\dist{x_i}$ over $\{x:k\cdot x\in\Z\}$, and the orbit consequence \texttt{isML\_\allowbreak le\_\allowbreak hyp}. (The identification of this group with $T_{k^\perp}$ for primitive $k$ is not formalised.)
+\item Step~1 of Theorem~\ref{thm:3S}: \texttt{schur\_\allowbreak value} (the value $\frac13$ or $\frac13-\frac1{3P}$) and \texttt{schur\_\allowbreak lt\_\allowbreak third\_\allowbreak iff}.
+\item Theorem~\ref{thm:chi} and Part~I, Corollary~5: \texttt{no\_\allowbreak three\_\allowbreak colouring}, \texttt{schur\_\allowbreak not\_\allowbreak colorable\_\allowbreak three}, \texttt{schur\_\allowbreak colorable\_\allowbreak three}, \texttt{schur\_\allowbreak chromaticNumber} (for coprime $x\not\equiv y$: chromatic number $4$), \texttt{colorable\_\allowbreak of\_\allowbreak lonely} ($\chi\le\lceil1/\ML\rceil$).
+\item Part~I, Lemma~19: \texttt{placements\_\allowbreak injective} (the $24$ placements of $B_2$ are distinct).
+\item Theorem~\ref{thm:roottori}(b) for $B_2$ and $G_2$: \texttt{b2\_\allowbreak lonely\_\allowbreak iff}, \texttt{g2\_\allowbreak lonely\_\allowbreak iff} ($\ML\ge\frac1h$ iff some integer $C$ has $h\nmid Cv$ for every speed $v$, for coprime $a,b$). The finite residue counts $J_2=8,12,24$, $\lvert M_\Phi\rvert=2,4,12$, the deficient classes $6,8,12$, and the arithmetic $K_\Phi=\frac98,4,30$ are kernel-decided (\texttt{J2\_\allowbreak values}, \texttt{good\_\allowbreak A2}, \texttt{good\_\allowbreak B2}, \texttt{good\_\allowbreak G2}, \texttt{deficient\_\allowbreak counts}, \texttt{K\_\allowbreak constants}); the passage from residue classes to densities is not formalised.
+\end{itemize}
+Everything else in this paper (the co-rank lemma and staircase, the Lipschitz and plane lemmas, rank reduction, the alcove argument, Step~3 and the finite check of Theorem~\ref{thm:3S}, Theorem~\ref{thm:phi}, Theorem~\ref{thm:tail}, Theorem~\ref{thm:master}, Theorem~\ref{thm:E4}) is not formalised.
+
+\section{Open problems and limitations}\label{sec:open}
+\begin{enumerate}
+\item[(O1)] \emph{Corner laws at $\frac15,\frac17,\frac18$} (Remark~\ref{rem:CL}): the joint-deficiency bound $f/(ja)+O(a^{-2})$ is missing; they stay conditional on $\mathrm{PH}(j-2)$, which is a statement of \cite{YGKB} for $j=5,7,8$.
+\item[(O2)] \emph{Rigidity at codimensions $2$ and $4$ in rank $\ge3$} (and $\mathrm{PH}(c)$ for $c\ge7$): Theorem~\ref{thm:RR} cannot start there. This would give the exact constants at $\frac14$ for $n\ge5$ and at $\frac16$ for $n\ge7$; their orders are already known (Theorem~\ref{thm:roottori}(c)).
+\item[(O3)] \emph{Existence of $\theta_W$ in general}, and the claim that $\theta_W=0$ when $M(W)$ contains a relatively open piece of a codimension-$1$ coset (the proof attempted a bound on a ratio $\lambda$ that is not bounded for small $\nrm{m\cdot u}$; the statement may be true). Theorem~\ref{thm:master}(ii) is conditional on it.
+\item[(O4)] \emph{Chromatic corner for $n\ge5$} (Observation~\ref{obs:chi}), and the order of $\Prob(\chi\ge5)$ for $n=4$, between $\ln N/N^3$ and $N^{-2}$.
+\item[(O5)] \emph{The limit law} (Conjecture~8 of Part~I, G4): only the tail of the law is determined (Theorem~\ref{thm:tail}(c)); the missing input is a joint equidistribution of direction, shape of $v^\perp\cap\Z^n$ and class of $v$ modulo $2$.
+\item[(O6)] \emph{The constants $\Lambda_c$, $2\le c<n-1$}, in general, and the sum defining $\Lambda_2(4,\delta)$ beyond the cited classification.
+\item[(O7)] Nothing here bears on the Lonely Runner Conjecture beyond Theorem~\ref{thm:lowdim}, which is a statement on the dimension of the set of potential counterexamples and is ineffective.
+\end{enumerate}
+\emph{Limitations, exactly.} The statements labelled proved were derived by AI and checked by AI referee passes of the same model family; they are not peer reviewed, no human expert has read them, and apart from the items of Section~\ref{sec:lean} they are not machine-checked. The finite check in Theorem~\ref{thm:3S} is a computation. The statements conditional on \cite{YGKB} (Theorem~\ref{thm:RR} for $c=3,5,6$, equality in Theorem~\ref{thm:roottori}(c) for $B_2,G_2$, the value $\frac{692}{15}$) depend on an unrefereed preprint that we did not re-prove. Cited lattice-point theorems in Section~\ref{sec:tail} are standard but their theorem numbers were not verified. Chen--Chang--Huang was not opened.
+
+\section*{Disclosure}
+The proofs, code and text of this paper were produced by Anthropic's Claude models under the direction of the author, Vico Bonfioli, who takes responsibility for the contents. The paper is not peer reviewed and no human expert has read it. The proofs were devised by one AI instance and written up by another, and were then re-derived by AI referee passes (three on Part~I, one on the material of this paper); these passes are of the same model family and are not independent in the sense of a human referee. The numerical code was written by AI instances; the statements listed in Section~\ref{sec:lean} were compiled in a Lean development tree, written and compiled by AI, with no clean-copy build and no human review of the formal statements. The bibliographic data were checked only in part; several cited sources were not opened.
+
+\begin{thebibliography}{99}
+\bibitem{PartI} V.~Bonfioli, \emph{Rates for random lonely runners}, Zenodo (2026), doi:10.5281/zenodo.25606018 (version 1.0.0; concept DOI 10.5281/zenodo.25606017). Not peer reviewed.
+\bibitem{Banaszczyk} W.~Banaszczyk, \emph{New bounds in some transference theorems in the geometry of numbers}, Math.\ Ann.\ 296 (1993), 625--635.
+\bibitem{BarajasSerra} J.~Barajas, O.~Serra, \emph{The lonely runner with seven runners}, Electron.\ J.\ Combin.\ 15 (2008), \#R48.
+\bibitem{BW} F.~Barroero, M.~Widmer, \emph{Counting lattice points and o-minimal structures}, Int.\ Math.\ Res.\ Not.\ IMRN (2014), no.~18, 4932--4957.
+\bibitem{BeckEverett} M.~Beck, S.~Everett, \emph{Lonely runner relations}, arXiv:2609.06259.
+\bibitem{CCH} J.-J.~Chen, G.~J.~Chang, K.-C.~Huang, \emph{Integral distance graphs}, J.\ Graph Theory 25 (1997), 287--294 \textup{(}not opened\textup{)}.
+\bibitem{Cordella} F.~Cordella, \emph{Odd denominators in the Lonely Runner spectrum for six speeds}, arXiv:2609.03444 (v2, 8 September 2026), unrefereed preprint.
+\bibitem{Czerwinski} S.~Czerwi\'nski, \emph{Random runners are very lonely}, J.\ Combin.\ Theory Ser.\ A 119 (2012), 1194--1199.
+\bibitem{GiriKravitz} V.~Giri, N.~Kravitz, \emph{The structure of Lonely Runner spectra}, Math.\ Proc.\ Cambridge Philos.\ Soc.\ 180 (2026), 343--361; arXiv:2304.01462 (numbering as in v4).
+\bibitem{Kravitz} N.~Kravitz, \emph{Barely lonely runners and very lonely runners}, Combinatorial Theory 1 (2021), Paper~17; arXiv:1912.06034 (theorem numbers as in the arXiv version).
+\bibitem{Marklof} J.~Marklof, \emph{The asymptotic distribution of Frobenius numbers}, Invent.\ Math.\ 181 (2010), 179--207.
+\bibitem{Rosenfeld8} M.~Rosenfeld, \emph{The lonely runner conjecture holds for eight runners}, arXiv:2509.14111 (preprint).
+\bibitem{Schmidt} W.~M.~Schmidt, \emph{Asymptotic formulae for point lattices of bounded determinant and subspaces of bounded height}, Duke Math.\ J.\ 35 (1968), 327--339 \textup{(}cited for the count of sublattices; the elementary bound used is proved in the text\textup{)}.
+\bibitem{YGKB} H.~Yi, K.~Gill, R.~Kim, B.~Bu, \emph{Barely lonely runners: four to seven speeds and short odd relations}, arXiv:2610.40694 (v3, December 2026), unrefereed preprint.
+\end{thebibliography}
+\end{document}

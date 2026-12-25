@@ -1,0 +1,15 @@
+PART A: I_n by Monte Carlo, 10000000 points per method per n
+n	method	I_n	se	suspect_pts	c_n=I_n/(2(2^n-1)zeta(n))	se_c
+2	cross(x in cube)	2.771380	0.001737	0	0.280800	0.000176
+2	cube(y in B1)	2.770583	0.002278	0	0.280719	0.000231
+2	agreement of methods: |diff|/combined se = 0.28
+2	control: 4 ln 2 = 2.772589, c_2 = 4 ln2/pi^2 = 0.280922
+3	cross(x in cube)	1.691615	0.000334	0	0.100519	0.000020
+3	cube(y in B1)	1.690869	0.000614	0	0.100475	0.000036
+3	agreement of methods: |diff|/combined se = 1.07
+4	cross(x in cube)	0.867282	0.000111	0	0.026711	0.000003
+4	cube(y in B1)	0.867324	0.000255	7	0.026712	0.000008
+4	agreement of methods: |diff|/combined se = 0.15
+5	cross(x in cube)	0.363441	0.000036	0	0.005653	0.000001
+5	cube(y in B1)	0.363486	0.000098	80	0.005654	0.000002
+5	agreement of methods: |diff|/combined se = 0.43

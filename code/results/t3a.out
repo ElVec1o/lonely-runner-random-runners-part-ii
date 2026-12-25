@@ -1,0 +1,15 @@
+PART A  g | (3g)^2 | #unsolvable | pchi_g | #ML<1/3 | pML_g | pi_table(r=2) | agree | pchi<=pML | equal
+1	9	5	0.555555556	5	0.555555556	0.555555556	true	true	true  (set-containment violations: 0; exact fractions 5/9 , 5/9)
+2	36	15	0.416666667	15	0.416666667	0.416666667	true	true	true  (set-containment violations: 0; exact fractions 15/36 , 15/36)
+3	81	41	0.506172840	41	0.506172840	0.506172840	true	true	true  (set-containment violations: 0; exact fractions 41/81 , 41/81)
+4	144	47	0.326388889	47	0.326388889	0.326388889	true	true	true  (set-containment violations: 0; exact fractions 47/144 , 47/144)
+5	225	69	0.306666667	69	0.306666667	0.306666667	true	true	true  (set-containment violations: 0; exact fractions 69/225 , 69/225)
+6	324	111	0.342592593	111	0.342592593	0.342592593	true	true	true  (set-containment violations: 0; exact fractions 111/324 , 111/324)
+7	441	113	0.256235828	113	0.256235828	0.256235828	true	true	true  (set-containment violations: 0; exact fractions 113/441 , 113/441)
+8	576	119	0.206597222	119	0.206597222	0.206597222	true	true	true  (set-containment violations: 0; exact fractions 119/576 , 119/576)
+9	729	221	0.303155007	221	0.303155007	0.303155007	true	true	true  (set-containment violations: 0; exact fractions 221/729 , 221/729)
+10	900	151	0.167777778	151	0.167777778	0.167777778	true	true	true  (set-containment violations: 0; exact fractions 151/900 , 151/900)
+direct SAT check (all pairs g<=6, every 11th pair for g=7..10): 1062 cases, 0 mismatches, 0 unknown
+theta_chi(5) truncated g<=10 (lo) = 0.867334; hi = lo + tail bound 0.015198 = 0.882532
+theta from pML truncated g<=10 (lo) = 0.867334  (theta_lo(g<=400)=0.868810, theta_est 0.868812)
+15*theta_chi(5) in [13.0100, 13.2380] ; 15*theta_ML trunc = 13.0100 vs 15*theta_A(5)=13.032 ; gap 15*(th_ML-th_chi) = 0.000000
