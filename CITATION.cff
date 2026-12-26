@@ -21,8 +21,8 @@ version: 1.1.0
 date-released: 2026-12-26
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.25641632
-    description: "Version 1.0.0 of this repository (the version DOI of 1.1.0 is added after its release); concept DOI 10.5281/zenodo.25641631"
+    value: 10.5281/zenodo.25643980
+    description: "Version 1.1.0 of this repository; version 1.0.0 is 10.5281/zenodo.25641632; concept DOI 10.5281/zenodo.25641631"
 repository-code: "https://github.com/ElVec1o/lonely-runner-random-runners-part-ii"
 references:
   - type: article

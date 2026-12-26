@@ -27,3 +27,5 @@ Version 1.0.0 (2026-12-25): first release of Part II.
 - Metadata: README.md, CITATION.cff, .zenodo.json, LICENSE.md. The version DOI is added after the release.
 
 Version DOI of this version: 10.5281/zenodo.25641632 (concept 10.5281/zenodo.25641631); recorded in README.md and CITATION.cff only.
+
+Version DOI of 1.1.0: 10.5281/zenodo.25643980 (concept 10.5281/zenodo.25641631); recorded in README.md and CITATION.cff only.

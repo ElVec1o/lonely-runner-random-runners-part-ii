@@ -65,4 +65,4 @@ are not a substitute for human review. The Lean files were written and checked w
 
 ## Citation
 
-See `CITATION.cff`. Related: Part I (DOI 10.5281/zenodo.25606018; concept 10.5281/zenodo.25606017); archive "Deciding loneliness is NP-complete" (concept DOI 10.5281/zenodo.25525017). The version DOI of this release (1.1.0) is added after the release; version 1.0.0 is 10.5281/zenodo.25641632.
+See `CITATION.cff`. Related: Part I (DOI 10.5281/zenodo.25606018; concept 10.5281/zenodo.25606017); archive "Deciding loneliness is NP-complete" (concept DOI 10.5281/zenodo.25525017). Version 1.1.0 (this release): DOI 10.5281/zenodo.25643980; version 1.0.0: 10.5281/zenodo.25641632.
