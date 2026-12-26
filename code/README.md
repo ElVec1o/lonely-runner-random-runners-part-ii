@@ -47,7 +47,7 @@ Memory: all runs stay under 400 MB; the largest are `t1 a` and `ref_chk tri 250`
 ## corner_tests.rs  (version 1.1.0: corner laws at 1/5, 1/7, 1/8 and four speeds below 1/4)
     rustc -O -C overflow-checks=on corner_tests.rs -o corner_tests     # standalone; runs its self-test first
     corner_tests r1a                       # maximiser sets M_u of the six tight sets (exact enumeration of candidates); control {1,2,3,5}
-    corner_tests r1b                       # lambda_1, lambda_2 of the dual lattice and the excess points (Lemma D); f=2..4
+    corner_tests r1b                       # lambda_1, lambda_2 of the dual lattice and the excess points (Lemma D); f=2..4 (f=2, a<=30 for j=5,7,8)
     corner_tests r1bneg                    # negative control for the previous run
     corner_tests r1c1 ; corner_tests r1c2  # direct exact ML on the leaves R u x R^f (f=1, N=3000; f=2, N=250): deficient count against killed count
     corner_tests r1cneg                    # negative control (threshold 1/5 with <=)

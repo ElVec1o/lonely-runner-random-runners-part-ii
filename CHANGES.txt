@@ -4,8 +4,13 @@ Version 1.1.0 (2026-12-26): corner laws at 1/5, 1/7, 1/8 and four speeds below 1
   classifications of Yi, Gill, Kim and Bu and on the maximiser-set hypothesis (T')), Proposition 29 (lower bound without the classifications). Remark 13 now points to it.
   Section 12 (new): Theorem 31 (the four-speed classification, cited: Yi, Gill, Kim and Bu, Thm 1.1, not claimed), Proposition 32 (exact enumeration to 511),
   Lemmas 33-34 and Proposition 35 (flatness plane lists), Theorem 36 (N^2 P -> 4, scaling function Psi, explicit Lambda_3(4,.); conditional on Theorem 31).
-  Status table (Table 1), limitations, open problems, disclosure and numerical table (new Table 3) updated. One referee-and-test pass on Lemma 26 found no error;
-  the transference constant (Banaszczyk) and the planar flatness constant (Hurkens) were not verified against their sources. The assembled 1.1.0 text has not been read by a further pass.
+  Status table (Table 1), limitations, open problems, disclosure and numerical table (new Table 3) updated. Two AI referee passes (one referee-and-test pass on Lemma 26,
+  Proposition 27, Theorem 28 and the four-speed computations; one further referee pass on the assembled 1.1.0 text) found no error in the logic; the edits they required
+  are included (fallback constants in Lemma 26 and the f = 1 corner, the digits of the limit 3 Sigma/pi^2 = 0.93796, Proposition 29 restated as using only Lemma 26(a) and the
+  killed-point count, citations and wording in Theorems 28 and 36, Lemma 34 and Proposition 35, the explanation of the Psi gap at alpha = 5). The text as edited after the last
+  pass has not been read by a further pass. The transference constant (Banaszczyk) is quoted as in secondary sources and the planar flatness constant (Hurkens) was not
+  verified against its source; the proof of Lemma 26 works with any valid transference constant.
+- code/corner_tests.rs, code/results/ct_r1b.out: r1b now also runs f = 2, a <= 30 for j = 7 and 8 (excess 0), backing the claim in Table 3; earlier cases unchanged.
 - code/corner_tests.rs, code/results/ct_*.out, code/README.md: the programs and outputs of the new tests (regenerated for this version).
 - v1_note/CORRECTIONS.md: A5 and A6 updated (pointers to Theorems 28 and 36).
 - README.md, CITATION.cff, .zenodo.json, SHA256SUMS updated. Lean files, scripts/ and .github/ byte-identical to 1.0.0 (git diff v1.0.0 --stat -- lean scripts .github is empty);

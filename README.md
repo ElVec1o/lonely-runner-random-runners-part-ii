@@ -36,7 +36,7 @@ New in 1.1.0:
 - Equality in Theorem 14(c) for B_2 and G_2 is conditional on a classification hypothesis C_h; its theorem numbers in the preprints were not re-verified.
 - Theorem 22(ii) is conditional on the existence of the deficiency density. The corner laws at 1/5, 1/7, 1/8 (Remark 13, version 1.0.0: not a theorem) are now Theorem 28, conditional as stated above.
 - The chromatic constant for n >= 5 and the exact limit law are open. Nothing here bears on the Lonely Runner Conjecture beyond Theorem 6, an ineffective statement on the dimension of the set of potential counterexamples.
-- Lean covers only the statements listed in `lean/README.md` and Section 11.1 of the paper; everything else is not formalised. The proofs are AI-produced and re-derived by AI passes of the same model family.
+- Lean covers only the statements listed in `lean/README.md` and Section 13.1 of the paper (Section 11.1 in version 1.0.0; `lean/README.md` is unchanged since 1.0.0 and refers to that older numbering); everything else is not formalised. The proofs are AI-produced and re-derived by AI passes of the same model family.
 
 ## Structure
 

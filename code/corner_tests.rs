@@ -261,6 +261,8 @@ fn r1b() {
     r1b_case(8, 4, 4);
     // f=2 instrument too
     r1b_case(5, 2, 30);
+    r1b_case(7, 2, 30);
+    r1b_case(8, 2, 30);
 }
 fn r1b_neg() {
     let mut rng = Rng(0xABCD_EF01_2345_6789);
