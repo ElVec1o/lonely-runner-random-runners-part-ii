@@ -43,3 +43,16 @@ Memory: all runs stay under 400 MB; the largest are `t1 a` and `ref_chk tri 250`
 
 ## Outputs
 `results/` holds the printed output of one run of each command above (`t1a`, `t1b`, `t2i`, `t2b`, `t2chk`, `t3a`, `t3b`, `refchk_*`, `b3`), which reproduces the numbers quoted in the paper. `t2 chk` is the formula-free window estimator of I_n, run in the background for a few minutes.
+
+## corner_tests.rs  (version 1.1.0: corner laws at 1/5, 1/7, 1/8 and four speeds below 1/4)
+    rustc -O -C overflow-checks=on corner_tests.rs -o corner_tests     # standalone; runs its self-test first
+    corner_tests r1a                       # maximiser sets M_u of the six tight sets (exact enumeration of candidates); control {1,2,3,5}
+    corner_tests r1b                       # lambda_1, lambda_2 of the dual lattice and the excess points (Lemma D); f=2..4
+    corner_tests r1bneg                    # negative control for the previous run
+    corner_tests r1c1 ; corner_tests r1c2  # direct exact ML on the leaves R u x R^f (f=1, N=3000; f=2, N=250): deficient count against killed count
+    corner_tests r1cneg                    # negative control (threshold 1/5 with <=)
+    corner_tests r2a X NTHREADS FILE [ctl] # all primitive quadruples with largest entry <= X and ML<1/4 against the list of Theorem 4S; writes FILE; with a 5th argument also the threshold-2/7 control
+    corner_tests r2b                       # flatness plane lists (Schur and doubling), exact Lambda, critical planes, heights
+    corner_tests r2c FILE                  # Psi(alpha), Sigma, N^2 P against Psi from the counts of the listed sets; FILE = the output of `r2a 250 ...`
+Outputs: `results/ct_*.out` (r2a120, r2a250, r2a511 are `r2a 120 4 q120.txt ctl`, `r2a 250 4 q250.txt ctl`, `r2a 511 4 q511.txt`; r2c was run with q250.txt). Time: seconds, except r2a 511 (about 2 minutes on 4 threads). Memory: run under a 400 MB ceiling.
+The outputs were regenerated from this file for version 1.1.0 and agree with the earlier run (same counts), apart from timings.

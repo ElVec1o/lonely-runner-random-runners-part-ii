@@ -1,0 +1,37 @@
+[selftest]
+[1, 2, 3, 4, 5] ML=1/6 expected 1/6 grid(q<=200)=1/6 OK
+[1, 3, 4, 7] ML=1/5 expected 1/5 grid(q<=200)=1/5 OK
+[7, 19] ML=1/2 expected 1/2 grid(q<=200)=1/2 OK
+[3, 4, 7, 11] ML=2/9 expected 2/9 grid(q<=200)=2/9 OK
+[1, 4, 6, 7, 10, 11, 12, 13, 16, 17, 19, 23] ML=1/9 expected 1/9 grid(q<=200)=1/9 OK
+[1, 5, 6, 11, 16, 17] ML=5/33 expected 5/33 grid(q<=200)=5/33 OK
+[1, 2, 3, 4, 5, 7, 12] ML=1/8 expected 1/8 grid(q<=200)=1/8 OK
+[2, 3, 6] ML=1/3 expected 1/3 grid(q<=200)=1/3 OK
+[5] ML=1/2 expected 1/2 grid(q<=200)=1/2 OK
+random battery: 0 mismatches of 2000
+selftest PASS
+=== case j=5 f=3 a<=20..24  K0=5.000 K1=100.000
+excess counts (all x mod ja): a=1:0 a=2:24 a=3:96 a=4:72 a=5:0 a=6:144 a=7:48 a=8:96 a=9:96 a=10:24 a=11:240 a=12:192 a=13:96 a=14:72 a=15:96 a=16:144 a=17:0 a=18:144 a=19:0 a=20:72 a=21:144 a=22:264 a=23:0 a=24:216 
+total excess 2280  alarms(killed but not deficient)=0  P1 violations (lambda2>K1)=0  P3 violations (lambda1>K0)=0
+max lambda1^2 over excess = 3   max lambda2^2 over excess = 9  (P2: lambda2<=3 means lambda2^2<=9: AGREE)
+histogram of (lambda1^2, lambda2^2):count  (2,2):1056 (2,3):288 (3,3):216 (3,5):624 (3,9):96 
+=== case j=5 f=4 a<=20..10  K0=6.667 K1=230.940
+excess counts (all x mod ja): a=1:0 a=2:624 a=3:4224 a=4:8592 a=5:28800 a=6:27360 a=7:49728 a=8:41664 a=9:47616 a=10:81264 
+total excess 289872  alarms(killed but not deficient)=0  P1 violations (lambda2>K1)=0  P3 violations (lambda1>K0)=0
+max lambda1^2 over excess = 3   max lambda2^2 over excess = 3  (P2: lambda2<=3 means lambda2^2<=9: AGREE)
+histogram of (lambda1^2, lambda2^2):count  (1,2):8064 (1,3):1536 (2,2):186192 (2,3):83904 (3,3):10176 
+=== case j=7 f=4 a<=20..4  K0=5.600 K1=90.529
+excess counts (all x mod ja): a=1:0 a=2:192 a=3:768 a=4:768 
+total excess 1728  alarms(killed but not deficient)=0  P1 violations (lambda2>K1)=0  P3 violations (lambda1>K0)=0
+max lambda1^2 over excess = 2   max lambda2^2 over excess = 2  (P2: lambda2<=3 means lambda2^2<=9: AGREE)
+histogram of (lambda1^2, lambda2^2):count  (2,2):1728 
+=== case j=8 f=4 a<=20..4  K0=5.333 K1=73.901
+excess counts (all x mod ja): a=1:0 a=2:384 a=3:4608 a=4:2688 
+total excess 7680  alarms(killed but not deficient)=0  P1 violations (lambda2>K1)=0  P3 violations (lambda1>K0)=0
+max lambda1^2 over excess = 2   max lambda2^2 over excess = 2  (P2: lambda2<=3 means lambda2^2<=9: AGREE)
+histogram of (lambda1^2, lambda2^2):count  (1,2):1344 (2,2):6336 
+=== case j=5 f=2 a<=20..30  K0=3.333 K1=27.217
+excess counts (all x mod ja): a=1:0 a=2:0 a=3:0 a=4:0 a=5:0 a=6:0 a=7:0 a=8:0 a=9:0 a=10:0 a=11:0 a=12:0 a=13:0 a=14:0 a=15:0 a=16:0 a=17:0 a=18:0 a=19:0 a=20:0 a=21:0 a=22:0 a=23:0 a=24:0 a=25:0 a=26:0 a=27:0 a=28:0 a=29:0 a=30:0 
+total excess 0  alarms(killed but not deficient)=0  P1 violations (lambda2>K1)=0  P3 violations (lambda1>K0)=0
+max lambda1^2 over excess = 0   max lambda2^2 over excess = 0  (P2: lambda2<=3 means lambda2^2<=9: AGREE)
+histogram of (lambda1^2, lambda2^2):count  

@@ -8,16 +8,21 @@ abstract: >-
   subspaces, conditional on classifications in a preprint of Yi, Gill, Kim and Bu; the maximisers, deficient proportions and corner
   constants 9/8, 4, 30 for the root tori A_2, B_2, G_2; the classification of three-speed sets with ML < 1/3 (computer-assisted); the exact
   constant of the tail of the typical gap; and the limit 9/2 + 3 zeta(3)/pi^2 for the probability that four random distances give chromatic
-  number at least 4. Conditional and open items are stated. The Lean files passed a clean continuous-integration build (GitHub Actions run 51849988097). Not peer reviewed; no human expert
+  number at least 4. Version 1.1.0 adds the corner laws at 1/5, 1/7, 1/8 (conditional on the classifications of Yi, Gill, Kim and Bu) with an
+  unconditional lower bound, and, for four speeds below 1/4, exact enumerations agreeing with the classification of Yi, Gill, Kim and Bu (not claimed here)
+  and consequences conditional on it. Conditional and open items are stated. The Lean files (unchanged in 1.1.0) passed a clean continuous-integration build in version 1.0.0 (GitHub Actions run 51849988097). Not peer reviewed; no human expert
   has read the paper.
 authors:
   - family-names: Bonfioli
     given-names: Vico
     alias: ElVec1o
 license: CC-BY-4.0
-version: 1.0.0
-doi: 10.5281/zenodo.25641632
-date-released: 2026-12-25
+version: 1.1.0
+date-released: 2026-12-26
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25641632
+    description: "Version 1.0.0 of this repository (the version DOI of 1.1.0 is added after its release); concept DOI 10.5281/zenodo.25641631"
 repository-code: "https://github.com/ElVec1o/lonely-runner-random-runners-part-ii"
 references:
   - type: article
